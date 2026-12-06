@@ -1396,7 +1396,8 @@
             "id": "01",
             "isCorrect": false,
             "label": "",
-            "image": "/images/Dolphin/1.jpg"
+            "image": "/images/Dolphin/1.jpg",
+            "artifact": "betis-room1-key"
           },
           {
             "id": "05",
@@ -3031,7 +3032,7 @@
       "These services are not provided at the motel"
     ],
     "additional": [
-      "Бесплатныйт WiFi",
+      "Бесплатный WiFi",
       "Обширная экспозиция чучел сов и орлов в офисе",
       "В номерах недавно постелены новые ковры.",
       "Размещение с домашними животными приветствуется (мы позаботимся о ваших питомцах, при необходимости)"
@@ -3169,6 +3170,9 @@
   "lostandfaund": [
     "suitcase-money"
   ],
+  "lostandfaundLocked": true,
+  "lostandfaundLockedMessage": "Содержимое коллекции оставленных вещей скрыто хозяином.",
+  "lostandfaundLockedMessageEn": "The contents of the lost & found collection have been hidden by the owner.",
   "chatMassages": [
     "Добро пожаловать в Betis. Регистрация до заката — мама рано ложится.",
     "НОРМАН! КТО ЭТО ОПЯТЬ?!",
@@ -3227,7 +3231,12 @@
   "endWrongBookingMassegeEn": "In the morning they were scrubbing the curtain. Not just the soap off it. Room 1 is no longer for rent — and neither are you.",
   "bookingStates": {
     "default": {
-      "roomNumber": "3",
+      "roomNumberTemplate": "{suffix}",
+      "suffixByRoomType": {
+        "cabin-1": "1",
+        "cabin-3": "3",
+        "cabin-7": "7"
+      },
       "roomType": "cabin-3",
       "lockedFields": [],
       "guests": 1,
@@ -5391,17 +5400,86 @@
           "type": "formSubmit",
           "nextStep": "bookingConfirm"
         }
-      ]
+      ],
+      "transitions": {
+        "submitSafe": {
+          "conditions": [
+            {
+              "field": "promoCode",
+              "operator": "eq",
+              "value": "MOTHER",
+              "or": [
+                {
+                  "field": "inventory",
+                  "operator": "contains",
+                  "value": "betis-room1-key"
+                }
+              ]
+            },
+            {
+              "field": "promoCode",
+              "operator": "eq",
+              "value": "MOTHER",
+              "or": [
+                {
+                  "field": "roomType",
+                  "operator": "ne",
+                  "value": "cabin-1"
+                }
+              ]
+            }
+          ],
+          "nextStep": "bookingConfirm",
+          "params": {
+            "bookingResult": "safe"
+          }
+        },
+        "submitUnsafe": {
+          "nextStep": "bookingConfirm",
+          "params": {
+            "bookingResult": "unsafe"
+          }
+        }
+      }
     },
     "bookingConfirm": {
       "id": "bookingConfirm",
       "step": 4,
       "transitions": {
-        "success": {
-          "nextStep": "hotelPage"
+        "confirm": {
+          "nextStep": "bookingComplete"
         },
-        "fail": {
-          "nextStep": "hotelPage"
+        "cancel": {
+          "nextStep": "bookingForm"
+        }
+      }
+    },
+    "bookingComplete": {
+      "id": "bookingComplete",
+      "step": 5,
+      "transitions": {
+        "default": {
+          "nextStep": "prizeModal",
+          "delay": 3000
+        }
+      }
+    },
+    "prizeModal": {
+      "id": "prizeModal",
+      "step": 6,
+      "conditions": [
+        {
+          "field": "isSafeToBook",
+          "operator": "eq",
+          "value": true
+        }
+      ],
+      "transitions": {
+        "continue": {
+          "nextStep": "myBookingsPage"
+        },
+        "fallback": {
+          "nextStep": "myBookingsPage"
         }
       }
     }
@@ -5577,9 +5655,10 @@
     "nameEn": "Cabin No. 1 Key",
     "description": "Латунный ключ с ромбовидной биркой «1». Этот ключ лежал в отеле «Дельфин» среди девяти ключей на стойке — и был почти никому не нужен.",
     "descriptionEn": "A brass key with a diamond-shaped tag \"1\". Found in another hotel, among the keys nobody there needs.",
-    "image": "/images/Dolphin/1.png",
+    "image": "/images/Dolphin/1.jpg",
     "hotelId": "11",
-    "caption": "За дверью, которую откроет этот ключ, можно спрятаться от мамы."
+    "caption": "За дверью, которую откроет этот ключ, можно спрятаться от мамы.",
+    "captionEn": "Behind the door this key opens, you can hide from Mother."
   },
   "suitcase-money": {
     "id": "suitcase-money",
@@ -5589,7 +5668,8 @@
     "descriptionEn": "A worn leather suitcase. Inside — $40,000 in old banknotes. Smells of swamp water.",
     "image": "/images/artefacts/Betis-suitcase-money.jpg",
     "hotelId": "11",
-    "caption": "Владелица не вернулась. Выглядит так, будто он путешествует из отеля в отель. Следующая остановка — где-то на границе штатов."
+    "caption": "Владелица не вернулась. Выглядит так, будто он путешествует из отеля в отель. Следующая остановка — где-то на границе штатов.",
+    "captionEn": "The owner never came back. It seems to travel from hotel to hotel. Next stop — somewhere on the state line."
   },
   "stuffed-owl": {
     "id": "stuffed-owl",
@@ -5597,9 +5677,10 @@
     "nameEn": "Stuffed Owl",
     "description": "Совы не умеют моргать. Эта даже не пытается.",
     "descriptionEn": "Owls cannot blink. This one does not even try.",
-    "image": "/images/artefacts/Betis-stuffed-owl.png",
+    "image": "/images/betis/office-owls.jpg",
     "hotelId": "11",
-    "caption": "Оно наблюдало за вами с первой минуты. Теперь ваша очередь наблюдать."
+    "caption": "Оно наблюдало за вами с первой минуты. Теперь ваша очередь наблюдать.",
+    "captionEn": "It has been watching you since the first minute. Now it is your turn to watch."
   }
   }
 }

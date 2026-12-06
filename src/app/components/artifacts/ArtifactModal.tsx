@@ -93,7 +93,12 @@ export function ArtifactModal({
     if (isCollected && mode === 'collect') {
       return translations.alreadyCollectedDesc;
     }
-    return mode === 'collect' ? translations.collectDesc : translations.placeDesc;
+    if (mode === 'collect') {
+      // Подпись из каталога (если есть) вместо стандартной фразы
+      const caption = language === 'ru' ? artifact.caption : artifact.captionEn;
+      return caption ?? translations.collectDesc;
+    }
+    return translations.placeDesc;
   };
 
   // Кнопка скрывается только если артефакт уже собран и мы в режиме collect

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Package, Search } from 'lucide-react';
+import { X, Package, Search, Lock } from 'lucide-react';
 import { useGame, type PlacedLostAndFoundItem } from '../../contexts/GameContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useCatalog } from '../../contexts/CatalogContext';
@@ -28,6 +28,8 @@ interface LostAndFoundModalProps {
   artifactId?: string;
   /** Вызывается после успешного оставления артефакта */
   onPlaceArtifact?: (artifactId: string) => void;
+  /** Коллекция отеля скрыта хозяином до прохождения: вместо списка — это сообщение */
+  lockedMessage?: string;
 }
 
 /**
@@ -41,6 +43,7 @@ export function LostAndFoundModal({
   staticLostAndFound = [],
   artifactId: _artifactId,
   onPlaceArtifact: _onPlaceArtifact,
+  lockedMessage,
 }: LostAndFoundModalProps) {
   const catalog = useCatalog();
   const artefacts = catalog.status === 'loaded' ? catalog.artefacts : {};
@@ -156,11 +159,20 @@ export function LostAndFoundModal({
 
               {/* Контент */}
               <div className="overflow-y-auto flex-1 p-6">
-                {allItems.length === 0 ? (
-                  <div className="text-center py-8 text-muted-foreground">
-                    <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                    <p>{translations.noItems}</p>
+                {lockedMessage && (
+                  <div className="mb-4 flex items-start gap-3 rounded-lg border border-border bg-secondary/40 p-4 text-sm text-muted-foreground">
+                    <Lock className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                    <span>{lockedMessage}</span>
                   </div>
+                )}
+                {/* Пока коллекция скрыта хозяином, пустой список не «пустой» — просто закрыт */}
+                {allItems.length === 0 ? (
+                  !lockedMessage && (
+                    <div className="text-center py-8 text-muted-foreground">
+                      <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
+                      <p>{translations.noItems}</p>
+                    </div>
+                  )
                 ) : (
                   <div className="grid grid-cols-2 gap-4">
                     {allItems.map((item, index) => {

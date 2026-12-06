@@ -240,6 +240,10 @@ export function useHotelProgress(hotelId?: string) {
     roomType,
     tempBookingForm,
     lockedFields,
+    // Время заезда из активного состояния бронирования (может быть текстом — «после заката»)
+    bookingStateCheckInTime: (
+      activeBookingStateAndLocks.baseState as Partial<InitialBookingState> | undefined
+    )?.checkInTime,
     setFloor,
     setRoomType,
     setTempBookingForm,

@@ -19,6 +19,8 @@ export interface CaptchaModalProps {
   showSelection?: boolean;
   confirmLabel?: string;
   captchaReason?: 'alien' | 'human'; // ← Новый проп
+  // Клик по item'у с полем artifact: артефакт уходит в чемодан, выбор капчи не меняется
+  onItemArtifact?: (artifactId: string) => void;
 }
 
 export function CaptchaModal({
@@ -34,6 +36,7 @@ export function CaptchaModal({
   showSelection = true,
   confirmLabel,
   captchaReason = 'human', // ← По умолчанию human
+  onItemArtifact,
 }: CaptchaModalProps) {
   if (!open) return null;
 
@@ -44,6 +47,13 @@ export function CaptchaModal({
     captchaReason === 'alien' ? captcha.alienQuestion || captcha.question : captcha.question;
 
   const handleItemClick = (itemId: string) => {
+    // «Ненужный» ключ с артефактом забирается, а не выбирается: капча при этом не падает
+    const clickedItem = items.find((item) => item.id === itemId);
+    if (clickedItem?.artifact) {
+      onItemArtifact?.(clickedItem.artifact);
+      return;
+    }
+
     setSelection((prev) => {
       if (mode === 'toggle') {
         return prev.includes(itemId) ? prev.filter((id) => id !== itemId) : [...prev, itemId];

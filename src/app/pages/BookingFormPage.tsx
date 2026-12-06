@@ -71,6 +71,11 @@ interface BookingFormPageProps {
   selectedRoomType?: string | null;
 }
 
+/** «14:00» — время, которое умеет показывать input[type=time]; всё остальное — текст */
+function isTimeLike(value: string): boolean {
+  return /^\d{2}:\d{2}$/.test(value);
+}
+
 export function BookingFormPage({
   onNextStep,
   onFinalizeBooking: _onFinalizeBooking, // Renamed to avoid unused variable warning
@@ -89,6 +94,7 @@ export function BookingFormPage({
     lockedFields,
     setRoomType: setRoomTypeInProgress,
     setTempBookingForm,
+    bookingStateCheckInTime,
   } = useHotelProgress(hotelId);
 
   // Get temp booking form data if exists
@@ -138,7 +144,19 @@ export function BookingFormPage({
   const [needTransfer, setNeedTransfer] = useState(
     tempForm?.needTransfer ?? savedBooking?.additionalServices?.includes('Cater-transfer') ?? false
   );
-  const [checkInTime, setCheckInTime] = useState(tempForm?.checkInTime || '14:00');
+  // Важно: в state храним только «настоящее» время — текст берётся из состояния бронирования
+  const [checkInTime, setCheckInTime] = useState(() => {
+    const saved = tempForm?.checkInTime ?? '';
+    return isTimeLike(saved) ? saved : '14:00';
+  });
+  // Текстовое время заезда из состояния бронирования («после заката» у Betis): input[type=time]
+  // такой текст не покажет — выводим его только для чтения. У Betis условное состояние меняет
+  // «после заката» на «до заката», когда условия good-end выполнены.
+  const flavorCheckInTime =
+    bookingStateCheckInTime && !isTimeLike(bookingStateCheckInTime)
+      ? bookingStateCheckInTime
+      : null;
+  const effectiveCheckInTime = flavorCheckInTime ?? checkInTime;
   const [selectedServices, setSelectedServices] = useState<string[]>(
     tempForm?.selectedServices || savedBooking?.additionalServices || []
   );
@@ -266,7 +284,7 @@ export function BookingFormPage({
       checkOutDate: checkOutDate?.toISOString() || null,
       mealType,
       needTransfer,
-      checkInTime,
+      checkInTime: effectiveCheckInTime,
       selectedServices,
       promoCode: appliedPromo || undefined,
       paymentMethod,
@@ -279,7 +297,7 @@ export function BookingFormPage({
     checkOutDate,
     mealType,
     needTransfer,
-    checkInTime,
+    effectiveCheckInTime,
     selectedServices,
     appliedPromo,
     paymentMethod,
@@ -488,12 +506,21 @@ export function BookingFormPage({
                     <Clock className="h-4 w-4 text-primary" />
                     {t.checkInTime}
                   </Label>
-                  <Input
-                    type="time"
-                    value={checkInTime}
-                    onChange={(e) => setCheckInTime(e.target.value)}
-                    className="bg-input-background border-border flex-1 [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
-                  />
+                  {flavorCheckInTime ? (
+                    <Input
+                      value={flavorCheckInTime}
+                      readOnly
+                      aria-readonly
+                      className="bg-input-background border-border flex-1 text-muted-foreground"
+                    />
+                  ) : (
+                    <Input
+                      type="time"
+                      value={checkInTime}
+                      onChange={(e) => setCheckInTime(e.target.value)}
+                      className="bg-input-background border-border flex-1 [&::-webkit-calendar-picker-indicator]:opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:cursor-pointer"
+                    />
+                  )}
                 </div>
 
                 {/* Additional Services */}

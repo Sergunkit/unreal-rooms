@@ -344,6 +344,7 @@ export interface CaptchaItem {
   isCorrect: boolean;
   label: string;
   image: string;
+  artifact?: string; // id артефакта: клик по item'у отдаёт артефакт в чемодан, выбор капчи не меняется
 }
 
 export interface Captcha {
@@ -438,6 +439,10 @@ export interface Hotel {
   captcha?: Captcha;
   promoCodes?: PromoCode[];
   bookingStates?: { [id: string]: InitialBookingState };
+  // Потеряшки отеля скрыты до прохождения (good-end бронирования): вместо списка — сообщение
+  lostandfaundLocked?: boolean;
+  lostandfaundLockedMessage?: string;
+  lostandfaundLockedMessageEn?: string;
   // Устаревшие поля (для обратной совместимости)
   initialFlow?: InitialFlow;
   customBookingChain?: LegacyChainConfig;
@@ -451,4 +456,6 @@ export interface Artefact {
   descriptionEn?: string;
   image: string;
   hotelId?: string;
+  caption?: string; // подпись при находке вместо стандартного «Вы нашли артефакт!»
+  captionEn?: string;
 }

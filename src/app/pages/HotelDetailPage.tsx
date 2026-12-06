@@ -177,6 +177,8 @@ export function HotelDetailPage() {
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
   const [foundArtifactId, setFoundArtifactId] = useState<string | null>(null);
   const [lostFoundArtifactId, setLostFoundArtifactId] = useState<string | null>(null);
+  // Артефакт, взятый прямо с доски капчи (item.artifact) — капча при этом остаётся открытой
+  const [captchaArtifactId, setCaptchaArtifactId] = useState<string | null>(null);
   const [isPrizeAlreadyCollected, setIsPrizeAlreadyCollected] = useState(false);
 
   // States for CaptchaModal, moved from BookingFormPage
@@ -465,6 +467,8 @@ export function HotelDetailPage() {
   const scrollNext = () => emblaApi?.scrollNext();
 
   const feedbacks = hotel.feedBacks;
+  // Потеряшки отеля скрыты до прохождения (good-end бронирования), если отель это указал
+  const lostAndFoundLocked = !!hotel.lostandfaundLocked && !isHotelCompleted;
 
   const handleCollectArtefact = (item: {
     id: number | string;
@@ -1055,7 +1059,14 @@ export function HotelDetailPage() {
             isOpen={showLostFoundModal}
             onClose={() => setShowLostFoundModal(false)}
             hotelId={id!}
-            staticLostAndFound={hotel.lostandfaund || []}
+            staticLostAndFound={lostAndFoundLocked ? [] : hotel.lostandfaund || []}
+            lockedMessage={
+              lostAndFoundLocked
+                ? language === 'ru'
+                  ? (hotel.lostandfaundLockedMessage ?? '')
+                  : (hotel.lostandfaundLockedMessageEn ?? '')
+                : undefined
+            }
           />
         )}
 
@@ -1155,6 +1166,12 @@ export function HotelDetailPage() {
             mode={hotel.captcha?.correctSequence ? 'sequence' : 'toggle'}
             showSelection={true}
             captchaReason={flowState.captchaReason || 'human'} // ← Передаём captchaReason
+            onItemArtifact={(artifactId) => {
+              // Ключ с артефактом забирается в чемодан; выбор капчи не трогаем
+              if (artefacts[artifactId]) {
+                setCaptchaArtifactId(artifactId);
+              }
+            }}
             onConfirm={() => {
               // Если есть correctSequence — проверяем последовательность
               if (hotel.captcha?.correctSequence) {
@@ -1211,6 +1228,30 @@ export function HotelDetailPage() {
               setCaptchaError(false);
               setCaptchaSelected([]);
               handleCaptchaSuccess(captchaSelected);
+            }}
+          />
+        )}
+
+        {/* Artifact Modal for an item taken from the captcha board.
+            Closing it must NOT advance the chain (unlike gallery finds): the captcha stays open */}
+        {captchaArtifactId && (
+          <ArtifactModal
+            isOpen={true}
+            onClose={() => setCaptchaArtifactId(null)}
+            artifactId={captchaArtifactId}
+            hotelId={id}
+            mode="collect"
+            onAction={() => {
+              const artefact = artefacts[captchaArtifactId];
+              if (artefact && !hasInInventory(artefact.id)) {
+                handleCollectArtefact({
+                  id: artefact.id,
+                  name: artefact.name,
+                  nameEn: artefact.nameEn,
+                  image: artefact.image,
+                });
+              }
+              setCaptchaArtifactId(null);
             }}
           />
         )}
