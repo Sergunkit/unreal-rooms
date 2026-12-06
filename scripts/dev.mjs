@@ -53,9 +53,15 @@ async function waitForApi(server) {
 }
 
 const serverNodeOptions = nodeMajorVersion === 22 ? ['--experimental-strip-types'] : [];
+// Node's dependency watcher does not track the catalog because catalog.ts reads it via fs.
+// Explicit paths keep both API code and data edits in sync during local development.
+const serverWatchPaths =
+  process.platform === 'darwin' || process.platform === 'win32'
+    ? ['--watch-path=src', '--watch-path=catalog']
+    : [];
 const apiServer = spawn(
   process.execPath,
-  [...serverNodeOptions, '--watch', 'src/index.ts'],
+  [...serverNodeOptions, '--watch', ...serverWatchPaths, 'src/index.ts'],
   { cwd: serverDirectory, stdio: 'inherit' }
 );
 children.push(apiServer);

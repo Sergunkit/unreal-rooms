@@ -814,6 +814,12 @@
           "author": "Mina_M",
           "text": "В номере не работал звонок. Пришлось выходить в коридор... Мой Вам совет: воздержитесь от ночных прогулок по замку.",
           "textEn": "The room bell didn’t work. Had to go out into the corridor... My advice: refrain from night walks around the castle."
+        },
+        {
+          "id": 4,
+          "author": "Emma D.",
+          "text": "Этот отель показался более безопасным по сравнению с предыдущим, где хозяин вел себя подозрительно, постоянно упоминал про маму и касался кухонного ножа. Хорошо, что у меня с собой оказался ключ, найденный в другом отеле: он подошел к первой комнате мотеля, и я спряталась там, пока хозяин с ножом искал меня в моем номере.",
+          "textEn": "This hotel felt safer than the previous one, where the owner acted suspiciously, kept mentioning his mother and touching a kitchen knife. Luckily I had a key I had found in another hotel: it fit the first room of that motel, and I hid there while the owner searched my room with a knife."
         }
       ],
       "noise": "Вой волков, далёкий стук копыт, скрип половиц и редкий звон цепей.",
@@ -1350,8 +1356,8 @@
         {
           "id": 2,
           "author": "Mr. Enslin:",
-          "text": "Зашел в 22:00. В 22:10 я понял, что всё, что я писал раньше — ложь. Код подтверждения события: 69, 32, 57. Надеюсь, вы успеете. Кто-то со мной говорил через *радио*, наверное его оставил прежний жилец. Отдал *радио* консьержу, за ним могут вернуться.",
-          "textEn": "I checked in at 10:00 PM. At 10:10 PM, I realized everything I`d written before was a lie. Event confirmation code: 69, 32, 57. I hope you`ll make it in time. Someone spoke to me through the *radio*; the previous tenant must have left it behind. I gave the *radio* to the concierge; they might come back for it."
+          "text": "Зашел в 22:00. В 22:10 я понял, что всё, что я писал раньше — ложь. Код подтверждения события: 69, 32, 57. Надеюсь, вы успеете. Кто-то со мной говорил через *радио*, наверное его оставил прежний жилец. Отдал *радио* консьержу, их место в потеряшках.",
+          "textEn": "I checked in at 10:00 PM. At 10:10 PM, I realized everything I`d written before was a lie. Event confirmation code: 69, 32, 57. I hope you`ll make it in time. Someone spoke to me through the *radio*; the previous tenant must have left it behind. I gave the *radio* to the concierge, they belong in lost & found."
         },
         {
           "id": 3,
@@ -2621,6 +2627,12 @@
           "author": "Roderick_U",
           "text": "Идеально подходит для длительного семейного проживания.",
           "textEn": "Perfectly suited for extended family stays."
+        },
+        {
+          "id": 3,
+          "author": "Bookworm",
+          "text": "Хозяин посоветовал: прятать надо на видном месте. Гости из известного мотеля — *живое* подтверждение.",
+          "textEn": "The host advised: hide things in plain sight. The guests from the known motel next route are living proof."
         }
       ],
       "noise": "Звуки методичной работы каменщика",
@@ -2882,7 +2894,6 @@
             10,
             11,
             12,
-            13,
             14
           ]
         },
@@ -2965,7 +2976,272 @@
           1
         ]
       }
+    },
+    "11": {
+  "id": 11,
+  "name": "Betis Motel",
+  "nameEn": "Betis Motel",
+  "stars": 1,
+  "rating": 6.0,
+  "price": 19.6,
+  "slogan": "За стенами нашего мотеля можно укрыться от непогоды, суеты и житейских проблем. А от усталости — за шторкой душа)",
+  "sloganEn": "Behind the walls of our motel, you can shelter from bad weather, hustle and bustle, and life's problems. And from fatigue — behind the shower curtain)",
+  "description": "Уютный придорожный мотель для одиноких путников и путниц. Тихие ночи, горячая вода и сэндвичи с молоком после заката. Наш администратор присмотрит за Вами. Здесь вы не пропадете.",
+  "descriptionEn": "A cozy roadside motel for lonely travelers. Quiet nights, hot water, and sandwiches with milk after sunset. Our administrator will look after you. You won't get lost here.",
+  "location": "Старая трасса в обход Фэрвейла, Калифорния. Когда построили новую развязку, многие мотели здесь закрылись. Наш — остался. Мама не разрешает закрываться.",
+  "locationEn": "Old highway bypassing Fairvale, California. When the new interchange was built, many motels here closed. Ours stayed open. Mother doesn't allow it to close.",
+  "commonFeedback": "Тихое место вдали от оживленных трасс... и любопытных глаз. Идеально, чтобы остаться наедине со своими мыслями... или чужими.",
+  "commonFeedbackEn": "A quiet place away from busy roads... and prying eyes. Perfect to be alone with your thoughts... or someone else's.",
+  "image": "/images/betis/head-day.jpg",
+  "images": [
+    "/images/betis/head-day.jpg",
+    "/images/betis/office-owls.jpg",
+    "/images/betis/terrace-chair.jpg",
+    "/images/betis/sandwich-milk.jpg"
+  ],
+  "amenities": {
+    "dining": [
+      "Автомат с готовой едой в офисе",
+      "Кофе-машина на рецепшн",
+       "Сэндвичи и молоко в кабинете у камина"
+    ],
+    "diningEn": [
+      "Vending machine with ready-made food in the office",
+      "Coffee machine at the reception",
+      "Sandwiches and milk in the parlor by the fireplace"
+    ],
+    "pools": [
+      "Поблизости есть естественный водоем, не очень приспособленный для купания, но вполне подходящий для других целей"
+    ],
+    "poolsEn": [
+      "There is a natural pond nearby — not really suitable for swimming, but quite suitable for other purposes"
+    ],
+    "transport": [
+      "Парковка прямо у мотеля",
+      "Автобус до Фэрвейла раз в день"
+    ],
+    "transportEn": [
+      "Parking right outside the motel",
+      "Bus to Fairvale once a day"
+    ],
+    "sports": [
+      "Данные услуги в мотеле не предусмотрены"
+    ],
+    "sportsEn": [
+      "These services are not provided at the motel"
+    ],
+    "additional": [
+      "Бесплатныйт WiFi",
+      "Обширная экспозиция чучел сов и орлов в офисе",
+      "В номерах недавно постелены новые ковры.",
+      "Размещение с домашними животными приветствуется (мы позаботимся о ваших питомцах, при необходимости)"
+    ],
+    "additionalEn": [
+      "Free WiFi",
+      "Extensive exhibition of stuffed owls and eagles in the office",
+      "Fresh carpets in the rooms",
+      "Pets are welcome (we will take care of your pets, if necessary)"
+    ],
+    "restrictions": [
+      "Посещение дома на холме без хозяина строго запрещено",
+      "Соблюдение режима тишины после 22:00 — мама рано ложится",
+      "Время уборки в номерах устанавливается персонально"
+    ],
+    "restrictionsEn": [
+      "Visiting the house on the hill without the owner is strictly forbidden",
+      "Quiet hours after 10 PM — Mother goes to bed early",
+      "Cleaning time in the rooms is set individually"
+    ],
+    "heart_tool_tip": "Наш отель всегда открыт для вас. Откройте свое сердце для нашего отеля.",
+    "heart_tool_tipEn": "Our motel is always open for you. Open your heart to it.",
+    "additionalServices": [
+      {
+        "id": "taxidermy-class",
+        "name": "Мастер-класс по таксидермии (птицы)",
+        "nameEn": "Taxidermy master class (birds)",
+        "price": 0
+      },
+      {
+        "id": "quiet-mother",
+        "name": "«Заткнуть маму» на ночь",
+        "nameEn": "«Silence Mother» for the night",
+        "price": 0
+      },
+      {
+        "id": "collection-tour",
+        "name": "Осмотр коллекции чучел",
+        "nameEn": "Tour of the stuffed collection",
+        "price": 0
+      }
+    ]
+  },
+  "mealTypes": [
+    {
+      "value": "mother-sandwich",
+      "label": "Сэндвичи",
+      "labelEn": "Sandwiches",
+      "price": 0
+    },
+    {
+      "value": "mother-pie",
+      "label": "Пирог с индейкой",
+      "labelEn": "Turkey pie",
+      "price": 0
+    },
+    {
+      "value": "milk",
+      "label": "Молоко",
+      "labelEn": "Milk",
+      "price": 1
+    },
+    {
+      "value": "parlor-dinner",
+      "label": "Ужин в кабинете с чучелами",
+      "labelEn": "Dinner in the parlor with the stuffed birds",
+      "price": 4
     }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "roomNumber": "1",
+      "name": "Кабина №1",
+      "nameEn": "Cabin No. 1",
+      "value": "cabin-1",
+      "price": 19.6,
+      "size": 14,
+      "capacity": 2,
+      "beds": "2 односпальные кровати",
+      "bedsEn": "2 single beds",
+      "amenities": [
+        "Душ со шторкой"
+      ],
+      "amenitiesEn": [
+        "Shower with curtain"
+      ],
+      "image": "/images/betis/room7.jpg"
+    },
+    {
+      "id": 2,
+      "roomNumber": "3",
+      "name": "Кабина №3",
+      "nameEn": "Cabin No. 3",
+      "value": "cabin-3",
+      "price": 19.6,
+      "size": 16,
+      "capacity": 2,
+      "beds": "1 двуспальная кровать",
+      "bedsEn": "1 double bed",
+      "amenities": [
+        "Душ со шторкой",
+        "Мягкий ковролин",
+        "Вид на парковку"
+      ],
+      "amenitiesEn": [
+        "Shower with curtain",
+        "Soft carpet",
+        "Parking view"
+      ],
+      "image": "/images/betis/room3.jpg"
+    },
+    {
+      "id": 3,
+      "roomNumber": "7",
+      "name": "Кабина №7",
+      "nameEn": "Cabin No. 7",
+      "value": "cabin-7",
+      "price": 19.6,
+      "size": 18,
+      "capacity": 2,
+      "beds": "1 двуспальная кровать",
+      "bedsEn": "1 double bed",
+      "amenities": [
+        "Душ со шторкой",
+        "Мягкий ковролин"
+      ],
+      "amenitiesEn": [
+        "Shower with curtain",
+        "Soft carpet"
+      ],
+      "image": "/images/betis/room12.jpg"
+    }
+  ],
+  "lostandfaund": [
+    "suitcase-money"
+  ],
+  "chatMassages": [
+    "Добро пожаловать в Betis. Регистрация до заката — мама рано ложится.",
+    "НОРМАН! КТО ЭТО ОПЯТЬ?!",
+    "Простите. Мама устала. Сэндвич будете?",
+    "Я не потерплю в этом доме грязных девиц с чемоданами!",
+    "Мы все в своих ловушках, знаете. Каждый — в своей.",
+    "НЕ СМЕЙ ЗАЖИГАТЬ СВЕТ В КОРИДОРЕ!"
+  ],
+  "chatMessagesEn": [
+    "Welcome to Betis. Check-in before sunset — Mother goes to bed early.",
+    "NORMAN! WHO IS IT AGAIN?!",
+    "Forgive me. Mother is tired. Would you like a sandwich?",
+    "I will not tolerate dirty girls with suitcases in this house!",
+    "We are all in our private traps, you know. Each in our own.",
+    "DON'T YOU DARE TURN ON THE LIGHT IN THE HALLWAY!"
+  ],
+  "feedBacks": [
+    {
+      "id": 1,
+      "author": "Kit S.",
+      "text": "Видно, что за мотелем следят — в номерах новые ковры.",
+      "textEn": "You can tell the motel is well kept — new carpets in the rooms."
+    },
+    {
+      "id": 2,
+      "author": "Marion C.",
+      "text": "Хозяин милый, мама строгая, вода горячая. Вилка чистая. 5/5",
+      "textEn": "Nice owner, strict mother, hot water. Clean fork. 5/5"
+    },
+    {
+      "id": 3,
+      "author": "Lila C.",
+      "text": "Санузел не запирается изнутри. Впрочем, от кого тут закрываться?",
+      "textEn": "The bathroom does not lock from the inside. Then again, who is there to lock out?"
+    },
+    {
+      "id": 4,
+      "author": "A.",
+      "text": "Норман отказался проводить меня к маме. Пришлось вернуться ночью. Больше не возвращаюсь. 1/5",
+      "textEn": "Norman refused to take me to his mother. I had to come back at night. I am not coming back again. 1/5"
+    }
+  ],
+  "noise": "Скрип качалки из подвала. Если прислушаться — плеск воды и один короткий визг. Потом снова тихо.",
+  "prize": "",
+  "promoCodes": [
+    {
+      "code": "MOTHER",
+      "discount": 0,
+      "description": "Мама одобряет. Этого достаточно",
+      "descriptionEn": "Mother approves. That is enough"
+    }
+  ],
+  "endBookingMassege": "Ночь прошла тихо. Вода шумела только за стеной — у соседа, у которого не было ключа №3. Утром ваша машина всё ещё на парковке. Мама вами довольна.",
+  "endBookingMassegeEn": "The night passed quietly. Water was running only behind the wall — at the neighbor's, the one without the No. 3 key. In the morning your car was still in the parking lot. Mother is pleased with you.",
+  "endWrongBookingMassege": "Утром шторку отдраивали. Не только от мыла. Номер 1 больше не сдаётся — и вы тоже больше не заезжаете.",
+  "endWrongBookingMassegeEn": "In the morning they were scrubbing the curtain. Not just the soap off it. Room 1 is no longer for rent — and neither are you.",
+  "bookingStates": {
+    "default": {
+      "roomNumber": "3",
+      "roomType": "cabin-3",
+      "lockedFields": [],
+      "guests": 1,
+      "rooms": 1,
+      "checkInTime": "после заката"
+    },
+    "motherOk": {
+      "lockedFields": [],
+      "guests": 1,
+      "rooms": 1,
+      "checkInTime": "до заката"
+    }
+  }
+}
   },
   "chains": {
     "1": {
@@ -4997,7 +5273,140 @@
           }
         }
       }
+    },
+    "11": {
+  "hotelId": 11,
+  "type": "custom",
+  "steps": {
+    "hotelPage": {
+      "id": "hotelPage",
+      "step": 1,
+      "actions": [
+        {
+          "id": "toggle",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 0
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "toggle",
+            "alternateImage": "/images/betis/head-night.jpg"
+          }
+        },
+        {
+          "id": "rocking-chair-promo",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 2,
+            "coords": {
+              "x1": 45,
+              "y1":50,
+              "x2": 52,
+              "y2": 59
+            }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "hint",
+            "message": "promo: MOTHER"
+          }
+        },
+        {
+          "id": "book-now-btn",
+          "type": "buttonClick",
+          "trigger": {
+            "elementId": "book-now-button"
+          },
+          "nextStep": "bookingForm"
+        },
+        {
+          "id": "room-card-open",
+          "type": "roomOpen",
+          "trigger": {
+            "source": "roomCard"
+          },
+          "nextStep": "roomCard"
+        }
+      ]
+    },
+    "roomCard": {
+      "id": "roomCard",
+      "step": 2,
+      "actions": [
+        {
+          "id": "room-card-book",
+          "type": "roomSelect",
+          "trigger": {
+            "source": "roomDetailModal"
+          },
+          "nextStep": "bookingForm"
+        },
+        {
+          "id": "room-card-close",
+          "type": "buttonClick",
+          "trigger": {
+            "elementId": "room-modal-close"
+          },
+          "nextStep": "hotelPage"
+        }
+      ]
+    },
+    "bookingForm": {
+      "id": "bookingForm",
+      "step": 3,
+      "formConfig": {
+        "initialStateId": "default",
+        "conditionalStates": [
+          {
+            "condition": [
+              {
+                "field": "promoCode",
+                "operator": "eq",
+                "value": "MOTHER"
+              }
+            ],
+            "stateId": "motherOk"
+          },
+          {
+            "condition": [
+              {
+                "field": "inventory",
+                "operator": "contains",
+                "value": "betis-room1-key"
+              },
+              {
+                "field": "roomType",
+                "operator": "ne",
+                "value": "cabin-1"
+              }
+            ],
+            "stateId": "motherOk"
+          }
+        ]
+      },
+      "actions": [
+        {
+          "id": "submit-form",
+          "type": "formSubmit",
+          "nextStep": "bookingConfirm"
+        }
+      ]
+    },
+    "bookingConfirm": {
+      "id": "bookingConfirm",
+      "step": 4,
+      "transitions": {
+        "success": {
+          "nextStep": "hotelPage"
+        },
+        "fail": {
+          "nextStep": "hotelPage"
+        }
+      }
     }
+  }
+}
   },
   "artefacts": {
     "judges-hummer": {
@@ -5161,6 +5570,36 @@
       "descriptionEn": "Key to room 1408. Heavy, brass, with a hint of eternity.",
       "image": "/images/Dolphin/1408.png",
       "hotelId": "5"
-    }
+    },
+    "betis-room1-key": {
+    "id": "betis-room1-key",
+    "name": "Ключ от кабины №1",
+    "nameEn": "Cabin No. 1 Key",
+    "description": "Латунный ключ с ромбовидной биркой «1». Этот ключ лежал в отеле «Дельфин» среди девяти ключей на стойке — и был почти никому не нужен.",
+    "descriptionEn": "A brass key with a diamond-shaped tag \"1\". Found in another hotel, among the keys nobody there needs.",
+    "image": "/images/Dolphin/1.png",
+    "hotelId": "11",
+    "caption": "За дверью, которую откроет этот ключ, можно спрятаться от мамы."
+  },
+  "suitcase-money": {
+    "id": "suitcase-money",
+    "name": "Чемодан",
+    "nameEn": "The Suitcase",
+    "description": "Потёртый кожаный чемодан. Внутри — $40 000 старыми купюрами. Пахнет болотом.",
+    "descriptionEn": "A worn leather suitcase. Inside — $40,000 in old banknotes. Smells of swamp water.",
+    "image": "/images/artefacts/Betis-suitcase-money.jpg",
+    "hotelId": "11",
+    "caption": "Владелица не вернулась. Выглядит так, будто он путешествует из отеля в отель. Следующая остановка — где-то на границе штатов."
+  },
+  "stuffed-owl": {
+    "id": "stuffed-owl",
+    "name": "Чучело совы",
+    "nameEn": "Stuffed Owl",
+    "description": "Совы не умеют моргать. Эта даже не пытается.",
+    "descriptionEn": "Owls cannot blink. This one does not even try.",
+    "image": "/images/artefacts/Betis-stuffed-owl.png",
+    "hotelId": "11",
+    "caption": "Оно наблюдало за вами с первой минуты. Теперь ваша очередь наблюдать."
+  }
   }
 }
