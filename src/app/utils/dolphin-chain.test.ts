@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CurrentHotelProgress } from '../contexts/GameContext';
+import type { CurrentHotelProgress, PlacedLostAndFoundItem } from '../contexts/GameContext';
 import type { TempBookingFormData } from '../data/hotels-data/hotelTypes';
 import { evaluateConditions } from './evaluateConditions';
 import { resolveActionTarget } from './resolveActionTarget';
@@ -32,11 +32,15 @@ function tempForm(overrides: Partial<TempBookingFormData> = {}): TempBookingForm
 
 function progress(overrides: Partial<CurrentHotelProgress> = {}): CurrentHotelProgress {
   return {
-    lostAndFoundItems: ['radio'],
+    hotelId: '5',
     tempBookingForm: tempForm(),
     ...overrides,
   } as CurrentHotelProgress;
 }
+
+const radioPlacedAtDolphin: PlacedLostAndFoundItem[] = [
+  { artifactId: 'radio', hotelId: '5', placedAt: '2026-12-10T00:00:00.000Z' },
+];
 
 describe('Dolphin — консьерж запирает бронирование ключом', () => {
   it('book-now-btn без room-key ведёт на шаг conciergeRequired', () => {
@@ -92,36 +96,74 @@ describe('Dolphin — safe-бронирование требует артефа�
   const submitSafe = chainStep(chain, 'bookingForm').transitions!.submitSafe;
 
   it('странная форма + radio из lost & found + номер 1408 + мини-бар = safe', () => {
-    const matched = evaluateConditions(submitSafe.conditions, ['strange-watch'], progress());
+    const matched = evaluateConditions(
+      submitSafe.conditions,
+      ['strange-watch'],
+      progress(),
+      radioPlacedAtDolphin
+    );
     expect(matched).toBe(true);
     // Ветка submitSafe помечает бронирование как безопасное
     expect(submitSafe.params?.bookingResult).toBe('safe');
   });
 
   it('без strange-watch в инвентаре safe-ветка не срабатывает', () => {
-    const matched = evaluateConditions(submitSafe.conditions, [], progress());
+    const matched = evaluateConditions(
+      submitSafe.conditions,
+      [],
+      progress(),
+      radioPlacedAtDolphin
+    );
     expect(matched).toBe(false);
   });
 
-  it('radio должен быть найден в lost & found, инвентаря недостаточно', () => {
+  it('radio в чемодане не заменяет размещение в потеряшках Дельфина', () => {
     const matched = evaluateConditions(
       submitSafe.conditions,
       ['strange-watch', 'radio'],
-      progress({ lostAndFoundItems: [] })
+      progress(),
+      []
     );
     expect(matched).toBe(false);
+  });
+
+  it('радио, размещённое в другом отеле, не подходит', () => {
+    const matched = evaluateConditions(
+      submitSafe.conditions,
+      ['strange-watch'],
+      progress(),
+      [{ artifactId: 'radio', hotelId: '4', placedAt: '2026-12-10T00:00:00.000Z' }]
+    );
+    expect(matched).toBe(false);
+  });
+
+  it('радио, найденное в Дельфине в текущем прохождении, по-прежнему подходит', () => {
+    const matched = evaluateConditions(
+      submitSafe.conditions,
+      ['strange-watch'],
+      progress({ lostAndFoundItems: ['radio'] })
+    );
+    expect(matched).toBe(true);
   });
 
   it('термо-процедура в доп. услугах ломает safe-ветку → небезопасно', () => {
     const matched = evaluateConditions(
       submitSafe.conditions,
       ['strange-watch'],
-      progress({ tempBookingForm: tempForm({ selectedServices: ['thermal-treatment'] }) })
+      progress({ tempBookingForm: tempForm({ selectedServices: ['thermal-treatment'] }) }),
+      radioPlacedAtDolphin
     );
     expect(matched).toBe(false);
     // Fallback-ветка submitUnsafe без условий помечает как unsafe
     const submitUnsafe = chainStep(chain, 'bookingForm').transitions!.submitUnsafe;
-    expect(evaluateConditions(submitUnsafe.conditions, ['strange-watch'], progress())).toBe(true);
+    expect(
+      evaluateConditions(
+        submitUnsafe.conditions,
+        ['strange-watch'],
+        progress(),
+        radioPlacedAtDolphin
+      )
+    ).toBe(true);
     expect(submitUnsafe.params?.bookingResult).toBe('unsafe');
   });
 
@@ -129,14 +171,29 @@ describe('Dolphin — safe-бронирование требует артефа�
     const matched = evaluateConditions(
       submitSafe.conditions,
       ['strange-watch'],
-      progress({ tempBookingForm: tempForm({ roomType: 'paradis-suite' }) })
+      progress({ tempBookingForm: tempForm({ roomType: 'paradis-suite' }) }),
+      radioPlacedAtDolphin
     );
     expect(matched).toBe(false);
   });
 
   it('safe-бронирование открывает призовую модалку', () => {
     const prizeEntry = chainStep(chain, 'prizeModal').conditions ?? [];
-    expect(evaluateConditions(prizeEntry, ['strange-watch'], progress({ bookingResult: 'safe' }))).toBe(true);
-    expect(evaluateConditions(prizeEntry, ['strange-watch'], progress({ bookingResult: 'unsafe' }))).toBe(false);
+    expect(
+      evaluateConditions(
+        prizeEntry,
+        ['strange-watch'],
+        progress({ bookingResult: 'safe' }),
+        radioPlacedAtDolphin
+      )
+    ).toBe(true);
+    expect(
+      evaluateConditions(
+        prizeEntry,
+        ['strange-watch'],
+        progress({ bookingResult: 'unsafe' }),
+        radioPlacedAtDolphin
+      )
+    ).toBe(false);
   });
 });

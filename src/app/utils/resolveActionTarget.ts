@@ -1,11 +1,12 @@
 import { evaluateConditions } from './evaluateConditions';
 import type { Action, ModalConfig } from '../data/hotels-data/hotelTypes';
-import type { CurrentHotelProgress } from '../contexts/GameContext';
+import type { CurrentHotelProgress, PlacedLostAndFoundItem } from '../contexts/GameContext';
 
 interface ResolveActionTargetParams {
   action: Action;
   inventory: string[];
   progress: CurrentHotelProgress | null | undefined;
+  placedLostAndFoundItems?: PlacedLostAndFoundItem[];
 }
 
 interface ResolveActionTargetResult {
@@ -18,6 +19,7 @@ export function resolveActionTarget({
   action,
   inventory,
   progress,
+  placedLostAndFoundItems = [],
 }: ResolveActionTargetParams): ResolveActionTargetResult {
   if (!action.transitions) {
     return {
@@ -39,7 +41,12 @@ export function resolveActionTarget({
       }
     }
 
-    const matches = evaluateConditions(transition.conditions, inventory, progress);
+    const matches = evaluateConditions(
+      transition.conditions,
+      inventory,
+      progress,
+      placedLostAndFoundItems
+    );
     if (matches) {
       return {
         nextStep: transition.nextStep,

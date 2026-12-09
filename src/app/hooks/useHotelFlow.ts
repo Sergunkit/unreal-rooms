@@ -21,6 +21,7 @@ export function useHotelFlow(hotelId?: string) {
   const hotel = hotelId && catalog.status === 'loaded' ? catalog.hotels[hotelId] : null;
   const {
     playerStatus,
+    placedLostAndFoundItems,
     setCurrentHotelProgress,
     markActionTriggered,
     removeFromInventory,
@@ -101,7 +102,12 @@ export function useHotelFlow(hotelId?: string) {
     for (const transitionName of unsafeTransitions) {
       const transition = currentStep.transitions[transitionName];
       if (transition?.conditions) {
-        const result = evaluateConditions(transition.conditions, playerStatus.inventory, progress);
+        const result = evaluateConditions(
+          transition.conditions,
+          playerStatus.inventory,
+          progress,
+          placedLostAndFoundItems
+        );
         console.log(`[isSafeBookingState] ${transitionName} conditions result:`, result);
         if (result) {
           return false;
@@ -113,7 +119,12 @@ export function useHotelFlow(hotelId?: string) {
     for (const transitionName of safeTransitions) {
       const transition = currentStep.transitions[transitionName];
       if (transition?.conditions) {
-        const result = evaluateConditions(transition.conditions, playerStatus.inventory, progress);
+        const result = evaluateConditions(
+          transition.conditions,
+          playerStatus.inventory,
+          progress,
+          placedLostAndFoundItems
+        );
         console.log(`[isSafeBookingState] ${transitionName} conditions result:`, result);
         if (result) {
           return true;
@@ -123,7 +134,7 @@ export function useHotelFlow(hotelId?: string) {
 
     console.log('[isSafeBookingState] no safe transition matched, returning false');
     return false;
-  }, [chain, progress, playerStatus.inventory]);
+  }, [chain, progress, playerStatus.inventory, placedLostAndFoundItems]);
 
   const determineCaptchaReason = useCallback((): 'alien' | 'human' => 'human', []);
 
@@ -135,13 +146,15 @@ export function useHotelFlow(hotelId?: string) {
         action,
         inventory: playerStatus.inventory,
         progress,
+        placedLostAndFoundItems,
       });
 
       if (action.blocked?.conditions) {
         const isBlocked = evaluateConditions(
           action.blocked.conditions,
           playerStatus.inventory,
-          progress
+          progress,
+          placedLostAndFoundItems
         );
         if (isBlocked) {
           console.log('[handleChainAction] Action blocked:', action.id);
@@ -189,7 +202,14 @@ export function useHotelFlow(hotelId?: string) {
       });
       return null;
     },
-    [chain, progress, playerStatus.inventory, setCurrentHotelProgress, markActionTriggered]
+    [
+      chain,
+      progress,
+      playerStatus.inventory,
+      placedLostAndFoundItems,
+      setCurrentHotelProgress,
+      markActionTriggered,
+    ]
   );
 
   const nextChainStep = useCallback(
@@ -236,7 +256,8 @@ export function useHotelFlow(hotelId?: string) {
         const conditionsMet = evaluateConditions(
           transition.conditions,
           playerStatus.inventory,
-          progress
+          progress,
+          placedLostAndFoundItems
         );
         console.log(`[useHotelFlow] ${transitionKey} conditions result:`, conditionsMet);
         if (conditionsMet) {
@@ -306,6 +327,7 @@ export function useHotelFlow(hotelId?: string) {
       progress,
       chain,
       playerStatus.inventory,
+      placedLostAndFoundItems,
       setCurrentHotelProgress,
       determineCaptchaReason,
       removeFromInventory,
@@ -324,7 +346,8 @@ export function useHotelFlow(hotelId?: string) {
     const conditionsMet = evaluateConditions(
       currentStep.conditions,
       playerStatus.inventory,
-      progress
+      progress,
+      placedLostAndFoundItems
     );
 
     if (!conditionsMet && currentStep.fallback) {
@@ -337,7 +360,7 @@ export function useHotelFlow(hotelId?: string) {
         completedSteps: [...progress.completedSteps, currentStep.fallback.nextStep],
       });
     }
-  }, [progress, chain, playerStatus.inventory, setCurrentHotelProgress]);
+  }, [progress, chain, playerStatus.inventory, placedLostAndFoundItems, setCurrentHotelProgress]);
 
   // Effect to automatically transition from bookingComplete after a delay
   useEffect(() => {

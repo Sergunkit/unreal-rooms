@@ -12,7 +12,7 @@ import { evaluateConditions } from '../utils/evaluateConditions';
 export function useHotelProgress(hotelId?: string) {
   const catalog = useCatalog();
   const hotel = hotelId && catalog.status === 'loaded' ? catalog.hotels[hotelId] : null;
-  const { playerStatus, setCurrentHotelProgress } = useGame();
+  const { playerStatus, placedLostAndFoundItems, setCurrentHotelProgress } = useGame();
   const currentProgress = playerStatus.currentHotelProgress;
   const inventory = playerStatus.inventory;
   const chain = hotelId && catalog.status === 'loaded' ? (catalog.chains[hotelId] ?? null) : null;
@@ -39,7 +39,12 @@ export function useHotelProgress(hotelId?: string) {
 
       if (formConfig.conditionalStates) {
         for (const condState of formConfig.conditionalStates) {
-          const conditionMet = evaluateConditions(condState.condition, inventory, currentProgress);
+          const conditionMet = evaluateConditions(
+            condState.condition,
+            inventory,
+            currentProgress,
+            placedLostAndFoundItems
+          );
 
           if (conditionMet) {
             baseState = { ...baseState, ...hotel.bookingStates[condState.stateId] };
@@ -59,7 +64,7 @@ export function useHotelProgress(hotelId?: string) {
     }
 
     return { lockedFields, stateName, baseState };
-  }, [hotel, chain, currentProgress, inventory]);
+  }, [hotel, chain, currentProgress, inventory, placedLostAndFoundItems]);
 
   const defaultBookingState = useMemo(() => {
     const base = activeBookingStateAndLocks.baseState;

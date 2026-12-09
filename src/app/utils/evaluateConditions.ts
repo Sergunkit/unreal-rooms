@@ -1,10 +1,11 @@
-import type { CurrentHotelProgress } from '../contexts/GameContext';
+import type { CurrentHotelProgress, PlacedLostAndFoundItem } from '../contexts/GameContext';
 import { Condition } from '../data/hotels-data/hotelTypes';
 
 export const evaluateConditions = (
   conditions: Condition[] | undefined,
   inventory: string[],
-  progress: CurrentHotelProgress | null | undefined
+  progress: CurrentHotelProgress | null | undefined,
+  placedLostAndFoundItems: PlacedLostAndFoundItem[] = []
 ): boolean => {
   if (!conditions || conditions.length === 0) {
     return true; // No conditions means they are met
@@ -104,17 +105,29 @@ export const evaluateConditions = (
         if (op === 'eq') return tempBookingForm!.needTransfer === v;
         break;
       case 'lostAndFound': {
-        const lostAndFoundItems = progress?.lostAndFoundItems || [];
+        const hotelId = progress?.hotelId;
+        const hasItemInLostAndFound = (artifactId: string) => {
+          const foundDuringCurrentVisit =
+            progress?.lostAndFoundItems?.includes(artifactId) ?? false;
+          const wasPlacedInHotel =
+            !!hotelId &&
+            placedLostAndFoundItems.some(
+              (item) => item.hotelId === hotelId && item.artifactId === artifactId
+            );
+          return foundDuringCurrentVisit || wasPlacedInHotel;
+        };
+        const foundDuringCurrentVisit = progress?.lostAndFoundItems?.includes(v as string) ?? false;
         console.log('[evaluateConditions] lostAndFound:', {
           field: f,
           operator: op,
           value: v,
-          lostAndFoundItems,
-          contains: op === 'contains' ? lostAndFoundItems.includes(v as string) : undefined,
-          notContains: op === 'not-contains' ? !lostAndFoundItems.includes(v as string) : undefined,
+          hotelId,
+          foundDuringCurrentVisit,
+          contains: op === 'contains' ? hasItemInLostAndFound(v as string) : undefined,
+          notContains: op === 'not-contains' ? !hasItemInLostAndFound(v as string) : undefined,
         });
-        if (op === 'contains') return lostAndFoundItems.includes(v as string);
-        if (op === 'not-contains') return !lostAndFoundItems.includes(v as string);
+        if (op === 'contains') return hasItemInLostAndFound(v as string);
+        if (op === 'not-contains') return !hasItemInLostAndFound(v as string);
         break;
       }
       case 'dateRange':
