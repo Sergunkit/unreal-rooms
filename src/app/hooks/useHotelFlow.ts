@@ -410,20 +410,25 @@ export function useHotelFlow(hotelId?: string) {
           return true;
         });
 
-        // Затем проверяем координаты для каждого кандидата
+        // Затем проверяем координаты для каждого кандидата.
+        // Клик с координатами сначала ищет совпадение по зоне; если зоны не
+        // совпали — отдаём действие без зоны (например, тоггл картинки).
         let action = null;
-        for (const candidate of candidateActions) {
-          if (!candidate.trigger) continue;
-          if (coords && candidate.trigger.coords) {
-            const { x1, x2, y1, y2 } = candidate.trigger.coords;
+        const withCoords = candidateActions.filter((c) => c.trigger?.coords);
+        const withoutCoords = candidateActions.filter((c) => !c.trigger?.coords);
+        if (coords) {
+          for (const candidate of withCoords) {
+            const { x1, x2, y1, y2 } = candidate.trigger!.coords!;
             if (coords.x >= x1 && coords.x <= x2 && coords.y >= y1 && coords.y <= y2) {
               action = candidate;
               break;
             }
-          } else if (!coords && !candidate.trigger.coords) {
-            action = candidate;
-            break;
           }
+          if (!action && withoutCoords.length > 0) {
+            action = withoutCoords[0];
+          }
+        } else if (withoutCoords.length > 0) {
+          action = withoutCoords[0];
         }
         if (action) {
           if (
@@ -440,6 +445,11 @@ export function useHotelFlow(hotelId?: string) {
 
             if (action.galleryData?.type === 'toggle') {
               nextGalleryStates[imageIndex] = !(prev.galleryStates?.[imageIndex] ?? false);
+            }
+
+            // bug-find с closeToggle закрывает тоггл (штора у зеркала)
+            if (action.galleryData?.type === 'bug-find' && action.galleryData?.closeToggle) {
+              nextGalleryStates[imageIndex] = false;
             }
 
             if (

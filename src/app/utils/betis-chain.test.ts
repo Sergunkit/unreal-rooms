@@ -57,11 +57,11 @@ describe('Betis — ключ №1 лежит на доске капчи Дель
     expect(artefacts[KEY]?.caption).toBeTruthy();
   });
 
-  it('остальные ключи доски — резерв под будущие отели, артефакт только у «1»', () => {
+  it('остальные ключи доски — резерв под будущие отели: артефакты у «1» (Бетис) и «5» (State Line)', () => {
     const withArtifact = loadCatalogHotel('5')
       .captcha!.items.filter((item) => item.artifact)
       .map((item) => item.id);
-    expect(withArtifact).toEqual(['01']);
+    expect(withArtifact).toEqual(['01', '05']);
   });
 });
 

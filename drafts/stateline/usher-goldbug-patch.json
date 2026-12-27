@@ -1,0 +1,8 @@
+{
+  "_comment": "Патч catalog.artefacts['gold-bug'] (приз отеля Usher, id 9): подпись в призовой модалке — подсказка про жуков в State Line Lodge. Поля caption/captionEn заменяют стандартное «Вы нашли артефакт!»; текст описания не трогаем.",
+  "artifactId": "gold-bug",
+  "patch": {
+    "caption": "Одного жучка ты нашёл. В определённый момент, чтобы выжить, придётся найти всех. Их будет пять: на парковке, на рулетке, в номере с видом на лес, за шторкой у зеркала и у бутылки ROYAL. Отель на границе — сам узнаешь.",
+    "captionEn": "You have found one bug. At some point, to survive, you will have to find them all. There will be five: in the parking lot, on the roulette wheel, in the room with the forest view, behind the curtain by the mirror, and next to the ROYAL bottle. The hotel on the line — you will know it when you see it."
+  }
+}

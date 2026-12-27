@@ -1,0 +1,275 @@
+{
+  "hotelId": 12,
+  "type": "custom",
+  "steps": {
+    "hotelPage": {
+      "id": "hotelPage",
+      "step": 1,
+      "actions": [
+        {
+          "id": "mirror-toggle",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 9,
+            "coords": { "x1": 20, "y1": 30, "x2": 70, "y2": 75 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "toggle",
+            "alternateImage": "/images/stateline/mirror-open.jpg",
+            "message": "Штора отъезжает в сторону. За ней — зеркало в полный рост. В отражении комната, которой здесь нет. Повторный клик — штора возвращается на место: «так спокойнее»."
+          }
+        },
+        {
+          "id": "bug-radio",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 9,
+            "coords": { "x1": 52, "y1": 54, "x2": 60, "y2": 62 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "bug-find",
+            "bugId": "radio",
+            "artefact": "radio-bug",
+            "closeToggle": true,
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+            "message": "Радиожучок. Проволочка уходит в стену — за зеркало. *Избавься от лишних глаз и ушей.* Штора возвращается на место. *Жучок найден. Осталось: {remaining}.*"
+          }
+        },
+        {
+          "id": "bug-vw",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 0,
+            "coords": { "x1": 64, "y1": 66, "x2": 86, "y2": 86 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "bug-find",
+            "bugId": "vw",
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+            "message": "Жук. Фольксваген. Припарковался раньше вас, уедет раньше всех — они всегда уезжают первыми. *Жучок найден. Осталось: {remaining}.*"
+          }
+        },
+        {
+          "id": "bug-scarab",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 5,
+            "coords": { "x1": 44, "y1": 48, "x2": 58, "y2": 62 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "bug-find",
+            "bugId": "scarab",
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+            "message": "Золотой скарабей вместо ромбика-отсечки. Он не мешает шарику — шарик сам останавливается в пятой. *Жучок найден. Осталось: {remaining}.*"
+          }
+        },
+        {
+          "id": "bug-poster",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 6,
+            "coords": { "x1": 58, "y1": 36, "x2": 74, "y2": 52 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "bug-find",
+            "bugId": "beatles",
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+            "message": "Четверо на переходе. Идут в одну сторону и никуда не торопятся. Слушают всё, что происходит в номере. *Жучок найден. Осталось: {remaining}.*"
+          }
+        },
+        {
+          "id": "bug-live",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 4,
+            "coords": { "x1": 42, "y1": 64, "x2": 52, "y2": 74 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "bug-find",
+            "bugId": "live",
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+            "message": "Жук. Живой. Сидит у бутылки ROYAL и слушает, как дышит бар. *Жучок найден. Осталось: {remaining}.*"
+          }
+        },
+        {
+          "id": "dodge-hint",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 1,
+            "coords": { "x1": 25, "y1": 50, "x2": 65, "y2": 85 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "hint",
+            "message": "Капот открыт, под дождём блестит мотор без проводов. *Без искры не уедешь.* Кажется, кто-то из здешних жуков знает, где они."
+          }
+        },
+        {
+          "id": "bottle-hint",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 4,
+            "coords": { "x1": 53, "y1": 32, "x2": 73, "y2": 62 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "hint",
+            "message": "На этикетке под пылью: «ROYAL». Корона и приписка от руки: *«El Royale, Lake Tahoe»*. Бар закрыт, но бутылку не убирают — её держат за то, что она помнит."
+          }
+        },
+        {
+          "id": "corridor-hint",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 2,
+            "coords": { "x1": 42, "y1": 40, "x2": 58, "y2": 90 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "hint",
+            "message": "Полоса посреди коридора — государственная граница. Слева Калифорния: свет и телефоны отключены. Справа Невада: казино закрыли, рулетку оставили. *Полосу лучше не переступать.*"
+          }
+        },
+        {
+          "id": "jukebox-hint",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 3,
+            "coords": { "x1": 40, "y1": 35, "x2": 62, "y2": 62 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "hint",
+            "message": "В автомате застряла пластинка. Счётчик проигрываний не сбрасывали с 69-го. Машина играет её для пустого зала."
+          }
+        },
+        {
+          "id": "surveillance-hint",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 7,
+            "coords": { "x1": 30, "y1": 30, "x2": 60, "y2": 70 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "hint",
+            "message": "Зеркало чуть отходит от стены. За ним сквозняк. *За зеркалами не бывает сквозняков.*"
+          }
+        },
+        {
+          "id": "suite-hook-hint",
+          "type": "galleryClick",
+          "trigger": {
+            "imageIndex": 8,
+            "coords": { "x1": 30, "y1": 40, "x2": 55, "y2": 60 }
+          },
+          "nextStep": "hotelPage",
+          "galleryData": {
+            "type": "hint",
+            "message": "Деревянная доска с крючками у двери. Пять крючков, четыре ключа. Пятый крючок пустой и начищен сильнее остальных."
+          }
+        },
+        {
+          "id": "book-now-btn",
+          "type": "buttonClick",
+          "trigger": { "elementId": "book-now-button" },
+          "nextStep": "bookingForm"
+        },
+        {
+          "id": "room-card-open",
+          "type": "roomOpen",
+          "trigger": { "source": "roomCard" },
+          "nextStep": "roomCard"
+        }
+      ]
+    },
+    "roomCard": {
+      "id": "roomCard",
+      "step": 2,
+      "actions": [
+        {
+          "id": "room-card-book",
+          "type": "roomSelect",
+          "trigger": { "source": "roomDetailModal" },
+          "nextStep": "bookingForm"
+        },
+        {
+          "id": "room-card-close",
+          "type": "buttonClick",
+          "trigger": { "elementId": "room-modal-close" },
+          "nextStep": "hotelPage"
+        }
+      ]
+    },
+    "bookingForm": {
+      "id": "bookingForm",
+      "step": 3,
+      "formConfig": {
+        "initialStateId": "default",
+        "conditionalStates": []
+      },
+      "actions": [
+        {
+          "id": "submit-form",
+          "type": "formSubmit",
+          "nextStep": "bookingConfirm"
+        }
+      ],
+      "transitions": {
+        "submitSafe": {
+          "conditions": [
+            { "field": "inventory", "operator": "contains", "value": "spark-wires" }
+          ],
+          "nextStep": "bookingConfirm",
+          "params": { "bookingResult": "safe" }
+        },
+        "submitUnsafe": {
+          "nextStep": "bookingConfirm",
+          "params": { "bookingResult": "unsafe" }
+        }
+      }
+    },
+    "bookingConfirm": {
+      "id": "bookingConfirm",
+      "step": 4,
+      "transitions": {
+        "confirm": { "nextStep": "bookingComplete" },
+        "cancel": { "nextStep": "bookingForm" }
+      }
+    },
+    "bookingComplete": {
+      "id": "bookingComplete",
+      "step": 5,
+      "transitions": {
+        "default": { "nextStep": "prizeModal", "delay": 3000 }
+      }
+    },
+    "prizeModal": {
+      "id": "prizeModal",
+      "step": 6,
+      "conditions": [
+        { "field": "isSafeToBook", "operator": "eq", "value": true }
+      ],
+      "transitions": {
+        "continue": { "nextStep": "myBookingsPage" },
+        "fallback": { "nextStep": "myBookingsPage" }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "key-no5": {
+    "id": "key-no5",
+    "name": "Ключ №5",
+    "nameEn": "Key No. 5",
+    "description": "Латунный ключ с номером «5». Тяжелее, чем выглядит. От двери, которой нет в реестре.",
+    "descriptionEn": "A brass key stamped «5». Heavier than it looks. It opens a door that is not in the registry.",
+    "image": "/images/Dolphin/5.png",
+    "hotelId": "5",
+    "caption": "Ключ №5. Выдаётся на стойке Дельфина тем, кто знает, куда не смотреть.",
+    "captionEn": "Key No. 5. Handed out at the Dolphin's front desk to those who know where not to look."
+  },
+  "radio-bug": {
+    "id": "radio-bug",
+    "name": "Радиожучок",
+    "nameEn": "The Radio Bug",
+    "description": "Радиожучок из номера с зеркалом. Проволочка уходит в стену — за зеркало, а за зеркалом — коридор. Кто-то очень хотел слушать. Вы — первый, кто слушает в ответ.",
+    "descriptionEn": "A radio bug from the mirror room. Its wire runs into the wall — behind the mirror, and behind the mirror there is a corridor. Somebody badly wanted to listen. You are the first to listen back.",
+    "image": "/images/artefacts/StateLine-radio-bug.jpg",
+    "hotelId": "12",
+    "caption": "Жучок. Живёт в отеле на границе, где «нет жучков. Совсем. Ни одного».",
+    "captionEn": "A bug. It lives at the hotel where there are «no bugs. None at all.»"
+  },
+  "spark-wires": {
+    "id": "spark-wires",
+    "name": "Свечные провода",
+    "nameEn": "Spark Plug Wires",
+    "description": "Высоковольтные провода от красного Доджа. Кто-то снял их, чтобы вы остались. Пять жуков работали на вас.",
+    "descriptionEn": "High-voltage wires from the red Dodge. Someone removed them so that you would stay. Five bugs worked for you.",
+    "image": "/images/stateline/wires.jpg",
+    "hotelId": "12",
+    "caption": "Искра возвращается на место. Без искры не уедешь — с ней уезжают.",
+    "captionEn": "The spark goes back where it belongs. No spark, no getaway — with it, you leave."
+  },
+  "film-reel": {
+    "id": "film-reel",
+    "name": "Кинолента",
+    "nameEn": "The Film Reel",
+    "description": "Бобина 16 мм с записью, которую нельзя показывать. Проектора в отеле нет. Может, оно и к лучшему.",
+    "descriptionEn": "A 16mm reel with footage that must not be shown. There is no projector at the hotel. Probably just as well.",
+    "image": "/images/artefacts/StateLine-film-reel.jpg",
+    "hotelId": "12",
+    "caption": "Приз за ночёвку на границе. Плёнка запечатана и подписана: «не крутить».",
+    "captionEn": "A prize for a night on the line. The film is sealed and labeled: «do not roll»."
+  },
+  "room5-money": {
+    "id": "room5-money",
+    "name": "Деньги из номера №5",
+    "nameEn": "The Room No. 5 Money",
+    "description": "Мешок наличных из тайника номера №5. Отдельно от бобины не существует: кто нашёл коридор — нашёл и деньги. Пахнет порохом и очень глубоким озером.",
+    "descriptionEn": "A bag of cash from the hiding spot in room No. 5. It does not exist without the reel: whoever found the corridor found the money. Smells of gunpowder and a very deep lake.",
+    "image": "/images/stateline/stash-money-bag.jpg",
+    "hotelId": "12",
+    "caption": "Ключ №5 открыл не дверь. Открыл тайник.",
+    "captionEn": "Key No. 5 did not open a door. It opened the stash."
+  }
+}

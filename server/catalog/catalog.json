@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "hotels": {
     "1": {
       "id": 1,
@@ -1403,7 +1403,8 @@
             "id": "05",
             "isCorrect": false,
             "label": "",
-            "image": "/images/Dolphin/5.png"
+            "image": "/images/Dolphin/5.png",
+            "artifact": "key-no5"
           },
           {
             "id": "13",
@@ -2733,8 +2734,7 @@
           "Weekly blessing of all premises.",
           "24/7 staff psychological support."
         ],
-        "additionalServices": [
-        ],
+        "additionalServices": [],
         "restrictions": [
           "Окна заблокированы стальными рамами.",
           "*Выход* на крышу категорически запрещен.",
@@ -2979,278 +2979,564 @@
       }
     },
     "11": {
-  "id": 11,
-  "name": "Betis Motel",
-  "nameEn": "Betis Motel",
-  "stars": 1,
-  "rating": 6.0,
-  "price": 19.6,
-  "slogan": "За стенами нашего мотеля можно укрыться от непогоды, суеты и житейских проблем. А от усталости — за шторкой душа)",
-  "sloganEn": "Behind the walls of our motel, you can shelter from bad weather, hustle and bustle, and life's problems. And from fatigue — behind the shower curtain)",
-  "description": "Уютный придорожный мотель для одиноких путников и путниц. Тихие ночи, горячая вода и сэндвичи с молоком после заката. Наш администратор присмотрит за Вами. Здесь вы не пропадете.",
-  "descriptionEn": "A cozy roadside motel for lonely travelers. Quiet nights, hot water, and sandwiches with milk after sunset. Our administrator will look after you. You won't get lost here.",
-  "location": "Старая трасса в обход Фэрвейла, Калифорния. Когда построили новую развязку, многие мотели здесь закрылись. Наш — остался. Мама не разрешает закрываться.",
-  "locationEn": "Old highway bypassing Fairvale, California. When the new interchange was built, many motels here closed. Ours stayed open. Mother doesn't allow it to close.",
-  "commonFeedback": "Тихое место вдали от оживленных трасс... и любопытных глаз. Идеально, чтобы остаться наедине со своими мыслями... или чужими.",
-  "commonFeedbackEn": "A quiet place away from busy roads... and prying eyes. Perfect to be alone with your thoughts... or someone else's.",
-  "image": "/images/betis/head-day.jpg",
-  "images": [
-    "/images/betis/head-day.jpg",
-    "/images/betis/office-owls.jpg",
-    "/images/betis/terrace-chair.jpg",
-    "/images/betis/sandwich-milk.jpg"
-  ],
-  "amenities": {
-    "dining": [
-      "Автомат с готовой едой в офисе",
-      "Кофе-машина на рецепшн",
-       "Сэндвичи и молоко в кабинете у камина"
-    ],
-    "diningEn": [
-      "Vending machine with ready-made food in the office",
-      "Coffee machine at the reception",
-      "Sandwiches and milk in the parlor by the fireplace"
-    ],
-    "pools": [
-      "Поблизости есть естественный водоем, не очень приспособленный для купания, но вполне подходящий для других целей"
-    ],
-    "poolsEn": [
-      "There is a natural pond nearby — not really suitable for swimming, but quite suitable for other purposes"
-    ],
-    "transport": [
-      "Парковка прямо у мотеля",
-      "Автобус до Фэрвейла раз в день"
-    ],
-    "transportEn": [
-      "Parking right outside the motel",
-      "Bus to Fairvale once a day"
-    ],
-    "sports": [
-      "Данные услуги в мотеле не предусмотрены"
-    ],
-    "sportsEn": [
-      "These services are not provided at the motel"
-    ],
-    "additional": [
-      "Бесплатный WiFi",
-      "Обширная экспозиция чучел сов и орлов в офисе",
-      "В номерах недавно постелены новые ковры.",
-      "Размещение с домашними животными приветствуется (мы позаботимся о ваших питомцах, при необходимости)"
-    ],
-    "additionalEn": [
-      "Free WiFi",
-      "Extensive exhibition of stuffed owls and eagles in the office",
-      "Fresh carpets in the rooms",
-      "Pets are welcome (we will take care of your pets, if necessary)"
-    ],
-    "restrictions": [
-      "Посещение дома на холме без хозяина строго запрещено",
-      "Соблюдение режима тишины после 22:00 — мама рано ложится",
-      "Время уборки в номерах устанавливается персонально"
-    ],
-    "restrictionsEn": [
-      "Visiting the house on the hill without the owner is strictly forbidden",
-      "Quiet hours after 10 PM — Mother goes to bed early",
-      "Cleaning time in the rooms is set individually"
-    ],
-    "heart_tool_tip": "Наш отель всегда открыт для вас. Откройте свое сердце для нашего отеля.",
-    "heart_tool_tipEn": "Our motel is always open for you. Open your heart to it.",
-    "additionalServices": [
-      {
-        "id": "taxidermy-class",
-        "name": "Мастер-класс по таксидермии (птицы)",
-        "nameEn": "Taxidermy master class (birds)",
-        "price": 0
+      "id": 11,
+      "name": "Betis Motel",
+      "nameEn": "Betis Motel",
+      "stars": 1,
+      "rating": 6.0,
+      "price": 19.6,
+      "slogan": "За стенами нашего мотеля можно укрыться от непогоды, суеты и житейских проблем. А от усталости — за шторкой душа)",
+      "sloganEn": "Behind the walls of our motel, you can shelter from bad weather, hustle and bustle, and life's problems. And from fatigue — behind the shower curtain)",
+      "description": "Уютный придорожный мотель для одиноких путников и путниц. Тихие ночи, горячая вода и сэндвичи с молоком после заката. Наш администратор присмотрит за Вами. Здесь вы не пропадете.",
+      "descriptionEn": "A cozy roadside motel for lonely travelers. Quiet nights, hot water, and sandwiches with milk after sunset. Our administrator will look after you. You won't get lost here.",
+      "location": "Старая трасса в обход Фэрвейла, Калифорния. Когда построили новую развязку, многие мотели здесь закрылись. Наш — остался. Мама не разрешает закрываться.",
+      "locationEn": "Old highway bypassing Fairvale, California. When the new interchange was built, many motels here closed. Ours stayed open. Mother doesn't allow it to close.",
+      "commonFeedback": "Тихое место вдали от оживленных трасс... и любопытных глаз. Идеально, чтобы остаться наедине со своими мыслями... или чужими.",
+      "commonFeedbackEn": "A quiet place away from busy roads... and prying eyes. Perfect to be alone with your thoughts... or someone else's.",
+      "image": "/images/betis/head-day.jpg",
+      "images": [
+        "/images/betis/head-day.jpg",
+        "/images/betis/office-owls.jpg",
+        "/images/betis/terrace-chair.jpg",
+        "/images/betis/sandwich-milk.jpg"
+      ],
+      "amenities": {
+        "dining": [
+          "Автомат с готовой едой в офисе",
+          "Кофе-машина на рецепшн",
+          "Сэндвичи и молоко в кабинете у камина"
+        ],
+        "diningEn": [
+          "Vending machine with ready-made food in the office",
+          "Coffee machine at the reception",
+          "Sandwiches and milk in the parlor by the fireplace"
+        ],
+        "pools": [
+          "Поблизости есть естественный водоем, не очень приспособленный для купания, но вполне подходящий для других целей"
+        ],
+        "poolsEn": [
+          "There is a natural pond nearby — not really suitable for swimming, but quite suitable for other purposes"
+        ],
+        "transport": [
+          "Парковка прямо у мотеля",
+          "Автобус до Фэрвейла раз в день"
+        ],
+        "transportEn": [
+          "Parking right outside the motel",
+          "Bus to Fairvale once a day"
+        ],
+        "sports": [
+          "Данные услуги в мотеле не предусмотрены"
+        ],
+        "sportsEn": [
+          "These services are not provided at the motel"
+        ],
+        "additional": [
+          "Бесплатный WiFi",
+          "Обширная экспозиция чучел сов и орлов в офисе",
+          "В номерах недавно постелены новые ковры.",
+          "Размещение с домашними животными приветствуется (мы позаботимся о ваших питомцах, при необходимости)"
+        ],
+        "additionalEn": [
+          "Free WiFi",
+          "Extensive exhibition of stuffed owls and eagles in the office",
+          "Fresh carpets in the rooms",
+          "Pets are welcome (we will take care of your pets, if necessary)"
+        ],
+        "restrictions": [
+          "Посещение дома на холме без хозяина строго запрещено",
+          "Соблюдение режима тишины после 22:00 — мама рано ложится",
+          "Время уборки в номерах устанавливается персонально"
+        ],
+        "restrictionsEn": [
+          "Visiting the house on the hill without the owner is strictly forbidden",
+          "Quiet hours after 10 PM — Mother goes to bed early",
+          "Cleaning time in the rooms is set individually"
+        ],
+        "heart_tool_tip": "Наш отель всегда открыт для вас. Откройте свое сердце для нашего отеля.",
+        "heart_tool_tipEn": "Our motel is always open for you. Open your heart to it.",
+        "additionalServices": [
+          {
+            "id": "taxidermy-class",
+            "name": "Мастер-класс по таксидермии (птицы)",
+            "nameEn": "Taxidermy master class (birds)",
+            "price": 0
+          },
+          {
+            "id": "quiet-mother",
+            "name": "«Заткнуть маму» на ночь",
+            "nameEn": "«Silence Mother» for the night",
+            "price": 0
+          },
+          {
+            "id": "collection-tour",
+            "name": "Осмотр коллекции чучел",
+            "nameEn": "Tour of the stuffed collection",
+            "price": 0
+          }
+        ]
       },
-      {
-        "id": "quiet-mother",
-        "name": "«Заткнуть маму» на ночь",
-        "nameEn": "«Silence Mother» for the night",
-        "price": 0
-      },
-      {
-        "id": "collection-tour",
-        "name": "Осмотр коллекции чучел",
-        "nameEn": "Tour of the stuffed collection",
-        "price": 0
+      "mealTypes": [
+        {
+          "value": "mother-sandwich",
+          "label": "Сэндвичи",
+          "labelEn": "Sandwiches",
+          "price": 0
+        },
+        {
+          "value": "mother-pie",
+          "label": "Пирог с индейкой",
+          "labelEn": "Turkey pie",
+          "price": 0
+        },
+        {
+          "value": "milk",
+          "label": "Молоко",
+          "labelEn": "Milk",
+          "price": 1
+        },
+        {
+          "value": "parlor-dinner",
+          "label": "Ужин в кабинете с чучелами",
+          "labelEn": "Dinner in the parlor with the stuffed birds",
+          "price": 4
+        }
+      ],
+      "rooms": [
+        {
+          "id": 1,
+          "roomNumber": "1",
+          "name": "Кабина №1",
+          "nameEn": "Cabin No. 1",
+          "value": "cabin-1",
+          "price": 19.6,
+          "size": 14,
+          "capacity": 2,
+          "beds": "2 односпальные кровати",
+          "bedsEn": "2 single beds",
+          "amenities": [
+            "Душ со шторкой"
+          ],
+          "amenitiesEn": [
+            "Shower with curtain"
+          ],
+          "image": "/images/betis/room7.jpg"
+        },
+        {
+          "id": 2,
+          "roomNumber": "3",
+          "name": "Кабина №3",
+          "nameEn": "Cabin No. 3",
+          "value": "cabin-3",
+          "price": 19.6,
+          "size": 16,
+          "capacity": 2,
+          "beds": "1 двуспальная кровать",
+          "bedsEn": "1 double bed",
+          "amenities": [
+            "Душ со шторкой",
+            "Мягкий ковролин",
+            "Вид на парковку"
+          ],
+          "amenitiesEn": [
+            "Shower with curtain",
+            "Soft carpet",
+            "Parking view"
+          ],
+          "image": "/images/betis/room3.jpg"
+        },
+        {
+          "id": 3,
+          "roomNumber": "7",
+          "name": "Кабина №7",
+          "nameEn": "Cabin No. 7",
+          "value": "cabin-7",
+          "price": 19.6,
+          "size": 18,
+          "capacity": 2,
+          "beds": "1 двуспальная кровать",
+          "bedsEn": "1 double bed",
+          "amenities": [
+            "Душ со шторкой",
+            "Мягкий ковролин"
+          ],
+          "amenitiesEn": [
+            "Shower with curtain",
+            "Soft carpet"
+          ],
+          "image": "/images/betis/room12.jpg"
+        }
+      ],
+      "lostandfaund": [
+        "suitcase-money"
+      ],
+      "lostandfaundLocked": true,
+      "lostandfaundLockedMessage": "Содержимое коллекции оставленных вещей скрыто хозяином.",
+      "lostandfaundLockedMessageEn": "The contents of the lost & found collection have been hidden by the owner.",
+      "chatMassages": [
+        "Добро пожаловать в Betis. Регистрация до заката — мама рано ложится.",
+        "НОРМАН! КТО ЭТО ОПЯТЬ?!",
+        "Простите. Мама устала. Сэндвич будете?",
+        "Я не потерплю в этом доме грязных девиц с чемоданами!",
+        "Мы все в своих ловушках, знаете. Каждый — в своей.",
+        "НЕ СМЕЙ ЗАЖИГАТЬ СВЕТ В КОРИДОРЕ!"
+      ],
+      "chatMessagesEn": [
+        "Welcome to Betis. Check-in before sunset — Mother goes to bed early.",
+        "NORMAN! WHO IS IT AGAIN?!",
+        "Forgive me. Mother is tired. Would you like a sandwich?",
+        "I will not tolerate dirty girls with suitcases in this house!",
+        "We are all in our private traps, you know. Each in our own.",
+        "DON'T YOU DARE TURN ON THE LIGHT IN THE HALLWAY!"
+      ],
+      "feedBacks": [
+        {
+          "id": 1,
+          "author": "Kit S.",
+          "text": "Видно, что за мотелем следят — в номерах новые ковры.",
+          "textEn": "You can tell the motel is well kept — new carpets in the rooms."
+        },
+        {
+          "id": 2,
+          "author": "Marion C.",
+          "text": "Хозяин милый, мама строгая, вода горячая. Вилка чистая. 5/5",
+          "textEn": "Nice owner, strict mother, hot water. Clean fork. 5/5"
+        },
+        {
+          "id": 3,
+          "author": "Lila C.",
+          "text": "Санузел не запирается изнутри. Впрочем, от кого тут закрываться?",
+          "textEn": "The bathroom does not lock from the inside. Then again, who is there to lock out?"
+        },
+        {
+          "id": 4,
+          "author": "A.",
+          "text": "Норман отказался проводить меня к маме. Пришлось вернуться ночью. Больше не возвращаюсь. 1/5",
+          "textEn": "Norman refused to take me to his mother. I had to come back at night. I am not coming back again. 1/5"
+        }
+      ],
+      "noise": "Скрип качалки из подвала. Если прислушаться — плеск воды и один короткий визг. Потом снова тихо.",
+      "prize": "",
+      "promoCodes": [
+        {
+          "code": "MOTHER",
+          "discount": 0,
+          "description": "Мама одобряет. Этого достаточно",
+          "descriptionEn": "Mother approves. That is enough"
+        }
+      ],
+      "endBookingMassege": "Ночь прошла тихо. Вода шумела только за стеной — у соседа, у которого не было ключа №3. Утром ваша машина всё ещё на парковке. Мама вами довольна.",
+      "endBookingMassegeEn": "The night passed quietly. Water was running only behind the wall — at the neighbor's, the one without the No. 3 key. In the morning your car was still in the parking lot. Mother is pleased with you.",
+      "endWrongBookingMassege": "Утром шторку отдраивали. Не только от мыла. Номер 1 больше не сдаётся — и вы тоже больше не заезжаете.",
+      "endWrongBookingMassegeEn": "In the morning they were scrubbing the curtain. Not just the soap off it. Room 1 is no longer for rent — and neither are you.",
+      "bookingStates": {
+        "default": {
+          "roomNumberTemplate": "{suffix}",
+          "suffixByRoomType": {
+            "cabin-1": "1",
+            "cabin-3": "3",
+            "cabin-7": "7"
+          },
+          "roomType": "cabin-3",
+          "lockedFields": [],
+          "guests": 1,
+          "rooms": 1,
+          "checkInTime": "после заката"
+        },
+        "motherOk": {
+          "lockedFields": [],
+          "guests": 1,
+          "rooms": 1,
+          "checkInTime": "до заката"
+        }
       }
-    ]
-  },
-  "mealTypes": [
-    {
-      "value": "mother-sandwich",
-      "label": "Сэндвичи",
-      "labelEn": "Sandwiches",
-      "price": 0
     },
-    {
-      "value": "mother-pie",
-      "label": "Пирог с индейкой",
-      "labelEn": "Turkey pie",
-      "price": 0
-    },
-    {
-      "value": "milk",
-      "label": "Молоко",
-      "labelEn": "Milk",
-      "price": 1
-    },
-    {
-      "value": "parlor-dinner",
-      "label": "Ужин в кабинете с чучелами",
-      "labelEn": "Dinner in the parlor with the stuffed birds",
-      "price": 4
-    }
-  ],
-  "rooms": [
-    {
-      "id": 1,
-      "roomNumber": "1",
-      "name": "Кабина №1",
-      "nameEn": "Cabin No. 1",
-      "value": "cabin-1",
-      "price": 19.6,
-      "size": 14,
-      "capacity": 2,
-      "beds": "2 односпальные кровати",
-      "bedsEn": "2 single beds",
-      "amenities": [
-        "Душ со шторкой"
+    "12": {
+      "id": 12,
+      "name": "The State Line Lodge",
+      "nameEn": "The State Line Lodge",
+      "stars": 3,
+      "rating": 3.8,
+      "price": 45,
+      "slogan": "Тепло Невады, прохлада Калифорнии. Выберите свою сторону... или оставайтесь на грани. P.S. Мы умеем хранить ваши секреты",
+      "sloganEn": "The warmth of Nevada, the cool of California. Pick your side... or stay on the line. P.S. We know how to keep your secrets",
+      "description": "Отель на самой границе штатов, где величие 60-х сегодня встречается с тишиной и ненавязчивым сервисом. Каждый номер и каждый коридор имеет свою историю — некоторые из них до сих пор идут. Идеальное место для тех, кто ищет уединения, чтобы сделать паузу перед выбором. Калифорнийская половина закрыта: у управляющего отняли лицензию, а вместе с ней — свет и телефоны. Невадская половина работает. Формально.",
+      "descriptionEn": "A hotel right on the state line, where the grandeur of the sixties meets silence and discreet service. Every room and every corridor has its own story — some of them are still going. Perfect for those seeking solitude to pause before a choice. The California half is closed: the manager lost his license, and with it the lights and the phones. The Nevada half is open. Formally.",
+      "location": "Граница Калифорнии и Невады, старое шоссе у очень глубокого озера. Столица между двумя штатами: в лобби проходит линия — слева джунгли, справа пустыня. Половина вывески горит.",
+      "locationEn": "The California–Nevada border, an old highway by a very deep lake. A capital between two states: the line runs right through the lobby — jungle on one side, desert on the other. Half of the sign is lit.",
+      "commonFeedback": "Тихий отель на границе. Идеально, чтобы залечь на дно, сосредоточиться или исчезнуть. Персонал не задаёт вопросов. Персонал задаёт их молча.",
+      "commonFeedbackEn": "A quiet hotel on the line. Perfect for lying low, concentrating, or disappearing. The staff never ask questions. They ask them silently.",
+      "image": "/images/stateline/facade-day-vw.jpg",
+      "images": [
+        "/images/stateline/facade-day-vw.jpg",
+        "/images/stateline/facade-night-dodge.jpg",
+        "/images/stateline/corridor-border.jpg",
+        "/images/stateline/lobby-jukebox.jpg",
+        "/images/stateline/bar-royal.jpg",
+        "/images/stateline/roulette-scarab.jpg",
+        "/images/stateline/room-borderline-poster.jpg",
+        "/images/stateline/room-surveillance.jpg",
+        "/images/stateline/hidden-suite.jpg",
+        "/images/stateline/mirror-closed.jpg",
+        "/images/stateline/mirror-open.jpg"
       ],
-      "amenitiesEn": [
-        "Shower with curtain"
-      ],
-      "image": "/images/betis/room7.jpg"
-    },
-    {
-      "id": 2,
-      "roomNumber": "3",
-      "name": "Кабина №3",
-      "nameEn": "Cabin No. 3",
-      "value": "cabin-3",
-      "price": 19.6,
-      "size": 16,
-      "capacity": 2,
-      "beds": "1 двуспальная кровать",
-      "bedsEn": "1 double bed",
-      "amenities": [
-        "Душ со шторкой",
-        "Мягкий ковролин",
-        "Вид на парковку"
-      ],
-      "amenitiesEn": [
-        "Shower with curtain",
-        "Soft carpet",
-        "Parking view"
-      ],
-      "image": "/images/betis/room3.jpg"
-    },
-    {
-      "id": 3,
-      "roomNumber": "7",
-      "name": "Кабина №7",
-      "nameEn": "Cabin No. 7",
-      "value": "cabin-7",
-      "price": 19.6,
-      "size": 18,
-      "capacity": 2,
-      "beds": "1 двуспальная кровать",
-      "bedsEn": "1 double bed",
-      "amenities": [
-        "Душ со шторкой",
-        "Мягкий ковролин"
-      ],
-      "amenitiesEn": [
-        "Shower with curtain",
-        "Soft carpet"
-      ],
-      "image": "/images/betis/room12.jpg"
-    }
-  ],
-  "lostandfaund": [
-    "suitcase-money"
-  ],
-  "lostandfaundLocked": true,
-  "lostandfaundLockedMessage": "Содержимое коллекции оставленных вещей скрыто хозяином.",
-  "lostandfaundLockedMessageEn": "The contents of the lost & found collection have been hidden by the owner.",
-  "chatMassages": [
-    "Добро пожаловать в Betis. Регистрация до заката — мама рано ложится.",
-    "НОРМАН! КТО ЭТО ОПЯТЬ?!",
-    "Простите. Мама устала. Сэндвич будете?",
-    "Я не потерплю в этом доме грязных девиц с чемоданами!",
-    "Мы все в своих ловушках, знаете. Каждый — в своей.",
-    "НЕ СМЕЙ ЗАЖИГАТЬ СВЕТ В КОРИДОРЕ!"
-  ],
-  "chatMessagesEn": [
-    "Welcome to Betis. Check-in before sunset — Mother goes to bed early.",
-    "NORMAN! WHO IS IT AGAIN?!",
-    "Forgive me. Mother is tired. Would you like a sandwich?",
-    "I will not tolerate dirty girls with suitcases in this house!",
-    "We are all in our private traps, you know. Each in our own.",
-    "DON'T YOU DARE TURN ON THE LIGHT IN THE HALLWAY!"
-  ],
-  "feedBacks": [
-    {
-      "id": 1,
-      "author": "Kit S.",
-      "text": "Видно, что за мотелем следят — в номерах новые ковры.",
-      "textEn": "You can tell the motel is well kept — new carpets in the rooms."
-    },
-    {
-      "id": 2,
-      "author": "Marion C.",
-      "text": "Хозяин милый, мама строгая, вода горячая. Вилка чистая. 5/5",
-      "textEn": "Nice owner, strict mother, hot water. Clean fork. 5/5"
-    },
-    {
-      "id": 3,
-      "author": "Lila C.",
-      "text": "Санузел не запирается изнутри. Впрочем, от кого тут закрываться?",
-      "textEn": "The bathroom does not lock from the inside. Then again, who is there to lock out?"
-    },
-    {
-      "id": 4,
-      "author": "A.",
-      "text": "Норман отказался проводить меня к маме. Пришлось вернуться ночью. Больше не возвращаюсь. 1/5",
-      "textEn": "Norman refused to take me to his mother. I had to come back at night. I am not coming back again. 1/5"
-    }
-  ],
-  "noise": "Скрип качалки из подвала. Если прислушаться — плеск воды и один короткий визг. Потом снова тихо.",
-  "prize": "",
-  "promoCodes": [
-    {
-      "code": "MOTHER",
-      "discount": 0,
-      "description": "Мама одобряет. Этого достаточно",
-      "descriptionEn": "Mother approves. That is enough"
-    }
-  ],
-  "endBookingMassege": "Ночь прошла тихо. Вода шумела только за стеной — у соседа, у которого не было ключа №3. Утром ваша машина всё ещё на парковке. Мама вами довольна.",
-  "endBookingMassegeEn": "The night passed quietly. Water was running only behind the wall — at the neighbor's, the one without the No. 3 key. In the morning your car was still in the parking lot. Mother is pleased with you.",
-  "endWrongBookingMassege": "Утром шторку отдраивали. Не только от мыла. Номер 1 больше не сдаётся — и вы тоже больше не заезжаете.",
-  "endWrongBookingMassegeEn": "In the morning they were scrubbing the curtain. Not just the soap off it. Room 1 is no longer for rent — and neither are you.",
-  "bookingStates": {
-    "default": {
-      "roomNumberTemplate": "{suffix}",
-      "suffixByRoomType": {
-        "cabin-1": "1",
-        "cabin-3": "3",
-        "cabin-7": "7"
+      "amenities": {
+        "dining": [
+          "Кафе-Бар «ROYAL» — открывается по настроению управляющего, то есть всегда",
+          "Сэндвич-автомат на парковке: принимает четвертаки, выдаёт сэндвичи с 1969 года"
+        ],
+        "diningEn": [
+          "ROYAL Café & Bar — opens whenever the manager feels like it, which is always",
+          "Sandwich vending machine in the parking lot: takes quarters, has been dispensing sandwiches since 1969"
+        ],
+        "pools": [
+          "Очень глубокое озеро в двух шагах от отеля. Купание разрешено. Глубина не измерялась — измерительный прибор не вернулся"
+        ],
+        "poolsEn": [
+          "A very deep lake two steps from the hotel. Swimming is allowed. The depth has never been measured — the measuring device did not come back"
+        ],
+        "transport": [
+          "Просторная парковка",
+          "Телефонная будка на парковке — межгород работает только с невадской половины",
+          "Заброшенная заправка рядом: колонки мертвы, но шланг держит давление"
+        ],
+        "transportEn": [
+          "A spacious parking lot",
+          "A phone booth in the parking lot — long distance only works from the Nevada half",
+          "An abandoned gas station nearby: the pumps are dead, but the hose still holds pressure"
+        ],
+        "sports": [
+          "Люстры-качели — по запросу. Раскачка регулируется, возврат люстры в исходное положение не гарантируется",
+          "Игровая рулетка. Крупье временно отсутствует (с 1969 года). *Шарик останавливается там, где положено*"
+        ],
+        "sportsEn": [
+          "Swing chandeliers — on request. The swing is adjustable, returning the chandelier to its original position is not guaranteed",
+          "Game roulette. The croupier is temporarily absent (since 1969). *The ball stops exactly where it is supposed to*"
+        ],
+        "additional": [
+          "*Jukebox* в лобби — играет до 22:00, потом выключает сам себя",
+          "Зеркала во всех номерах. *За зеркалами не бывает сквозняков*",
+          "Телефонная будка на парковке",
+          "Бутылка ROYAL за стойкой. Не продаётся, не убирается, не забывается"
+        ],
+        "additionalEn": [
+          "*Jukebox* in the lobby — plays until 10 PM, then switches itself off",
+          "Mirrors in every room. *There are no drafts behind mirrors*",
+          "A phone booth in the parking lot",
+          "A bottle of ROYAL behind the counter. Not for sale, never removed, never forgotten"
+        ],
+        "restrictions": [
+          "Курение разрешено везде (*дым помогает видеть лазерные лучи*)",
+          "Питомцы запрещены (слишком чувствительны к ультразвуку)",
+          "Не задёргивайте шторы у зеркал. Зеркала должны дышать",
+          "Не наступайте на полосу в лобби. Это не суеверие, это регламент",
+          "Заезд в любое время; выезд может быть ограничен при несоблюдении условий проживания",
+          "Постельное бельё меняется только вместе с постояльцем"
+        ],
+        "restrictionsEn": [
+          "Smoking is allowed everywhere (*smoke helps you see the laser beams*)",
+          "Pets are not allowed (they are too sensitive to ultrasound)",
+          "Do not draw the curtains over the mirrors. Mirrors need to breathe",
+          "Do not step on the line in the lobby. It is not superstition, it is regulations",
+          "Check-in at any time; check-out may be restricted if the house rules are not observed",
+          "Bed linen is changed only together with the guest"
+        ],
+        "heart_tool_tip": "Выберите свою сторону. Наше сердце ровно на границе.",
+        "heart_tool_tipEn": "Pick your side. Our heart is exactly on the line.",
+        "additionalServices": [
+          {
+            "id": "swing-chandelier",
+            "name": "Люстра-качели: раскачка",
+            "nameEn": "Swing chandelier: swinging",
+            "price": 0
+          },
+          {
+            "id": "roulette-party",
+            "name": "Партия в рулетку с управляющим",
+            "nameEn": "A game of roulette with the manager",
+            "price": 0
+          },
+          {
+            "id": "secret-keeping",
+            "name": "Хранение вашего секрета в сейфе отеля",
+            "nameEn": "Keeping your secret in the hotel safe",
+            "price": 0
+          },
+          {
+            "id": "room-cleanup",
+            "name": "Уборка номера (на усмотрение персонала)",
+            "nameEn": "Room cleaning (at the staff's discretion)",
+            "price": 0
+          }
+        ]
       },
-      "roomType": "cabin-3",
-      "lockedFields": [],
-      "guests": 1,
-      "rooms": 1,
-      "checkInTime": "после заката"
-    },
-    "motherOk": {
-      "lockedFields": [],
-      "guests": 1,
-      "rooms": 1,
-      "checkInTime": "до заката"
+      "mealTypes": [
+        {
+          "value": "vending-sandwich",
+          "label": "Сэндвич из автомата",
+          "labelEn": "Sandwich from the vending machine",
+          "price": 1
+        },
+        {
+          "value": "miles-breakfast",
+          "label": "Завтрак от Майлза",
+          "labelEn": "Miles' breakfast",
+          "price": 2
+        },
+        {
+          "value": "royal-tasting",
+          "label": "Дегустация ROYAL",
+          "labelEn": "ROYAL tasting",
+          "price": 19.69
+        }
+      ],
+      "rooms": [
+        {
+          "id": 1,
+          "roomNumber": "2",
+          "name": "Standard Borderline",
+          "nameEn": "Standard Borderline",
+          "value": "border-standard",
+          "price": 55,
+          "size": 28,
+          "capacity": 2,
+          "beds": "Одна двуспальная кровать",
+          "bedsEn": "One double bed",
+          "amenities": [
+            "Телефон",
+            "Зеркало со шторкой",
+            "Радио",
+            "Вид на парковку и заправку"
+          ],
+          "amenitiesEn": [
+            "Telephone",
+            "Mirror with a curtain",
+            "Radio",
+            "View of the parking lot and the gas station"
+          ],
+          "image": "/images/stateline/room-borderline-poster.jpg"
+        },
+        {
+          "id": 2,
+          "roomNumber": "4",
+          "name": "Deluxe Surveillance",
+          "nameEn": "Deluxe Surveillance",
+          "value": "surveillance-deluxe",
+          "price": 85,
+          "size": 30,
+          "capacity": 2,
+          "beds": "Одна двуспальная кровать",
+          "bedsEn": "One double bed",
+          "amenities": [
+            "Зеркало в полный рост",
+            "Шторы с плотной подкладкой",
+            "Сервис, который видит вас насквозь"
+          ],
+          "amenitiesEn": [
+            "Full-length mirror",
+            "Curtains with thick lining",
+            "Service that sees right through you"
+          ],
+          "image": "/images/stateline/room-surveillance.jpg"
+        },
+        {
+          "id": 3,
+          "roomNumber": "5",
+          "name": "Hidden Suite",
+          "nameEn": "Hidden Suite",
+          "value": "hidden-suite",
+          "price": 19.69,
+          "size": 45,
+          "capacity": 2,
+          "beds": "Одна двуспальная кровать за шторой",
+          "bedsEn": "One double bed behind a curtain",
+          "amenities": [
+            "Письменный стол",
+            "Пепельница",
+            "Крючок №5 на стене — без ключа",
+            "Цена не менялась с открытия"
+          ],
+          "amenitiesEn": [
+            "Writing desk",
+            "An ashtray",
+            "Hook No. 5 on the wall — no key",
+            "The price has not changed since the opening"
+          ],
+          "image": "/images/stateline/hidden-suite.jpg"
+        }
+      ],
+      "lostandfaund": [],
+      "chatMassages": [
+        "Добро пожаловать в State Line. Какую половину отеля будете считать своей?",
+        "Думаешь, тебе повезёт?",
+        "Калифорнийская линия отключена. Невадская работает. Голос идёт с опозданием — как эхо, только раньше.",
+        "Не наступайте на полосу в лобби. Это не суеверие. Это регламент.",
+        "Ваш Додж? Красивая машина. Я бы не оставлял её без присмотра. Уже не оставляю.",
+        "В наших номерах нет жучков. Совсем. Ни одного. Зачем вы спрашиваете?",
+        "Просьба не курить в коридоре. Дым оседает на зеркалах, а зеркала у нас чувствительные."
+      ],
+      "chatMessagesEn": [
+        "Welcome to the State Line. Which half of the hotel will you consider yours?",
+        "Do you think you'll get lucky?",
+        "The California line is disconnected. The Nevada line works. The voice arrives with a delay — like an echo, only earlier.",
+        "Do not step on the line in the lobby. It is not superstition. It is regulations.",
+        "Your Dodge? A nice car. I would not leave it unattended. I no longer do.",
+        "There are no bugs in our rooms. None at all. Why are you asking?",
+        "Please do not smoke in the corridor. Smoke settles on the mirrors, and our mirrors are sensitive."
+      ],
+      "feedBacks": [
+        {
+          "id": 1,
+          "author": "Д. Ф.",
+          "text": "Отель — дыра, но сервис отличный. Парень на ресепшене помог мне перетащить тяжёлый ковёр в багажник. 5 звёзд.",
+          "textEn": "The hotel is a dump, but the service is excellent. The guy at the front desk helped me carry a heavy carpet to the trunk. 5 stars."
+        },
+        {
+          "id": 2,
+          "author": "Дарлин С., певица",
+          "text": "Рояль в лобби настроен. Единственное, что здесь настроено. Управляющий знает наизусть все пластинки. И все разговоры тоже.",
+          "textEn": "The piano in the lobby is in tune. The only thing here that is. The manager knows every record by heart. And every conversation too."
+        },
+        {
+          "id": 3,
+          "author": "М. М.",
+          "text": "По дороге сюда ночевал в мотеле с чучелами сов. Тоже трасса, тоже тихо. Но здесь зеркала чуть общительнее.",
+          "textEn": "On my way here I stayed at a motel with stuffed owls. Also a highway, also quiet. But here the mirrors are a bit more talkative."
+        },
+        {
+          "id": 4,
+          "author": "гость без имени",
+          "text": "Пятый номер не открыли. Портье сказал: «ключ не тот». У меня был универсальный.",
+          "textEn": "They would not open room five. The clerk said: \"wrong key\". Mine was a master key."
+        }
+      ],
+      "noise": "Под дождём гудит неон. В стенах тихо жужжит — то ли проводка, то ли кто-то слушает. Иногда жужжание совпадает с вашим пульсом.",
+      "prize": "film-reel",
+      "promoCodes": [],
+      "endBookingMassege": "Ночью гром гремел, свет мигал, а под окном наконец зашумел мотор. Красный Додж вырулил на трассу, не задев ни полосы в лобби, ни чужих секретов. В зеркале заднего вида — Майлз машет рукой. Пока вы не скрылись за лесом, никто не знал, что вы вообще здесь были.",
+      "endBookingMassegeEn": "Thunder rolled all night, the lights flickered, and finally an engine came alive under your window. The red Dodge pulled onto the highway without touching the line in the lobby or anyone's secrets. In the rearview mirror — Miles waves his hand. Until you disappeared behind the forest, nobody knew you had ever been here.",
+      "endWrongBookingMassege": "Ночью кто-то ходил по коридору. Свет мигал, будка молчала, а утром ковёр в вашем номере выглядел свежее, чем вечером. Выезда не было. Вас тоже.",
+      "endWrongBookingMassegeEn": "Someone walked the corridor at night. The lights flickered, the phone booth said nothing, and in the morning the carpet in your room looked fresher than it had in the evening. There was no check-out. Neither were you.",
+      "bookingStates": {
+        "default": {
+          "roomNumber": "2",
+          "roomType": "border-standard",
+          "lockedFields": [],
+          "guests": 2,
+          "rooms": 1
+        }
+      },
+      "prizeExtra": {
+        "artefact": "room5-money",
+        "conditions": [
+          {
+            "field": "inventory",
+            "operator": "contains",
+            "value": "key-no5"
+          }
+        ]
+      }
     }
-  }
-}
   },
   "chains": {
     "1": {
@@ -5310,7 +5596,7 @@
                 "imageIndex": 2,
                 "coords": {
                   "x1": 45,
-                  "y1":50,
+                  "y1": 50,
                   "x2": 52,
                   "y2": 59
                 }
@@ -5484,6 +5770,372 @@
           }
         }
       }
+    },
+    "12": {
+      "hotelId": 12,
+      "type": "custom",
+      "steps": {
+        "hotelPage": {
+          "id": "hotelPage",
+          "step": 1,
+          "actions": [
+            {
+              "id": "mirror-toggle",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 9,
+                "coords": {
+                  "x1": 20,
+                  "y1": 30,
+                  "x2": 70,
+                  "y2": 75
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "toggle",
+                "alternateImage": "/images/stateline/mirror-open.jpg",
+                "message": "Штора отъезжает в сторону. За ней — зеркало в полный рост. В отражении комната, которой здесь нет. Повторный клик — штора возвращается на место: «так спокойнее»."
+              }
+            },
+            {
+              "id": "bug-radio",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 9,
+                "coords": {
+                  "x1": 52,
+                  "y1": 54,
+                  "x2": 60,
+                  "y2": 62
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "bug-find",
+                "bugId": "radio",
+                "artefact": "radio-bug",
+                "closeToggle": true,
+                "completionArtefact": "spark-wires",
+                "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+                "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+                "message": "Радиожучок. Проволочка уходит в стену — за зеркало. *Избавься от лишних глаз и ушей.* Штора возвращается на место. *Жучок найден. Осталось: {remaining}.*"
+              }
+            },
+            {
+              "id": "bug-vw",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 0,
+                "coords": {
+                  "x1": 64,
+                  "y1": 66,
+                  "x2": 86,
+                  "y2": 86
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "bug-find",
+                "bugId": "vw",
+                "completionArtefact": "spark-wires",
+                "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+                "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+                "message": "Жук. Фольксваген. Припарковался раньше вас, уедет раньше всех — они всегда уезжают первыми. *Жучок найден. Осталось: {remaining}.*"
+              }
+            },
+            {
+              "id": "bug-scarab",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 5,
+                "coords": {
+                  "x1": 44,
+                  "y1": 48,
+                  "x2": 58,
+                  "y2": 62
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "bug-find",
+                "bugId": "scarab",
+                "completionArtefact": "spark-wires",
+                "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+                "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+                "message": "Золотой скарабей вместо ромбика-отсечки. Он не мешает шарику — шарик сам останавливается в пятой. *Жучок найден. Осталось: {remaining}.*"
+              }
+            },
+            {
+              "id": "bug-poster",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 6,
+                "coords": {
+                  "x1": 58,
+                  "y1": 36,
+                  "x2": 74,
+                  "y2": 52
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "bug-find",
+                "bugId": "beatles",
+                "completionArtefact": "spark-wires",
+                "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+                "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+                "message": "Четверо на переходе. Идут в одну сторону и никуда не торопятся. Слушают всё, что происходит в номере. *Жучок найден. Осталось: {remaining}.*"
+              }
+            },
+            {
+              "id": "bug-live",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 4,
+                "coords": {
+                  "x1": 42,
+                  "y1": 64,
+                  "x2": 52,
+                  "y2": 74
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "bug-find",
+                "bugId": "live",
+                "completionArtefact": "spark-wires",
+                "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+                "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+                "message": "Жук. Живой. Сидит у бутылки ROYAL и слушает, как дышит бар. *Жучок найден. Осталось: {remaining}.*"
+              }
+            },
+            {
+              "id": "dodge-hint",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 1,
+                "coords": {
+                  "x1": 25,
+                  "y1": 50,
+                  "x2": 65,
+                  "y2": 85
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "hint",
+                "message": "Капот открыт, под дождём блестит мотор без проводов. *Без искры не уедешь.* Кажется, кто-то из здешних жуков знает, где они."
+              }
+            },
+            {
+              "id": "bottle-hint",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 4,
+                "coords": {
+                  "x1": 53,
+                  "y1": 32,
+                  "x2": 73,
+                  "y2": 62
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "hint",
+                "message": "На этикетке под пылью: «ROYAL». Корона и приписка от руки: *«El Royale, Lake Tahoe»*. Бар закрыт, но бутылку не убирают — её держат за то, что она помнит."
+              }
+            },
+            {
+              "id": "corridor-hint",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 2,
+                "coords": {
+                  "x1": 42,
+                  "y1": 40,
+                  "x2": 58,
+                  "y2": 90
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "hint",
+                "message": "Полоса посреди коридора — государственная граница. Слева Калифорния: свет и телефоны отключены. Справа Невада: казино закрыли, рулетку оставили. *Полосу лучше не переступать.*"
+              }
+            },
+            {
+              "id": "jukebox-hint",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 3,
+                "coords": {
+                  "x1": 40,
+                  "y1": 35,
+                  "x2": 62,
+                  "y2": 62
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "hint",
+                "message": "В автомате застряла пластинка. Счётчик проигрываний не сбрасывали с 69-го. Машина играет её для пустого зала."
+              }
+            },
+            {
+              "id": "surveillance-hint",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 7,
+                "coords": {
+                  "x1": 30,
+                  "y1": 30,
+                  "x2": 60,
+                  "y2": 70
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "hint",
+                "message": "Зеркало чуть отходит от стены. За ним сквозняк. *За зеркалами не бывает сквозняков.*"
+              }
+            },
+            {
+              "id": "suite-hook-hint",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 8,
+                "coords": {
+                  "x1": 30,
+                  "y1": 40,
+                  "x2": 55,
+                  "y2": 60
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "hint",
+                "message": "Деревянная доска с крючками у двери. Пять крючков, четыре ключа. Пятый крючок пустой и начищен сильнее остальных."
+              }
+            },
+            {
+              "id": "book-now-btn",
+              "type": "buttonClick",
+              "trigger": {
+                "elementId": "book-now-button"
+              },
+              "nextStep": "bookingForm"
+            },
+            {
+              "id": "room-card-open",
+              "type": "roomOpen",
+              "trigger": {
+                "source": "roomCard"
+              },
+              "nextStep": "roomCard"
+            }
+          ]
+        },
+        "roomCard": {
+          "id": "roomCard",
+          "step": 2,
+          "actions": [
+            {
+              "id": "room-card-book",
+              "type": "roomSelect",
+              "trigger": {
+                "source": "roomDetailModal"
+              },
+              "nextStep": "bookingForm"
+            },
+            {
+              "id": "room-card-close",
+              "type": "buttonClick",
+              "trigger": {
+                "elementId": "room-modal-close"
+              },
+              "nextStep": "hotelPage"
+            }
+          ]
+        },
+        "bookingForm": {
+          "id": "bookingForm",
+          "step": 3,
+          "formConfig": {
+            "initialStateId": "default",
+            "conditionalStates": []
+          },
+          "actions": [
+            {
+              "id": "submit-form",
+              "type": "formSubmit",
+              "nextStep": "bookingConfirm"
+            }
+          ],
+          "transitions": {
+            "submitSafe": {
+              "conditions": [
+                {
+                  "field": "inventory",
+                  "operator": "contains",
+                  "value": "spark-wires"
+                }
+              ],
+              "nextStep": "bookingConfirm",
+              "params": {
+                "bookingResult": "safe"
+              }
+            },
+            "submitUnsafe": {
+              "nextStep": "bookingConfirm",
+              "params": {
+                "bookingResult": "unsafe"
+              }
+            }
+          }
+        },
+        "bookingConfirm": {
+          "id": "bookingConfirm",
+          "step": 4,
+          "transitions": {
+            "confirm": {
+              "nextStep": "bookingComplete"
+            },
+            "cancel": {
+              "nextStep": "bookingForm"
+            }
+          }
+        },
+        "bookingComplete": {
+          "id": "bookingComplete",
+          "step": 5,
+          "transitions": {
+            "default": {
+              "nextStep": "prizeModal",
+              "delay": 3000
+            }
+          }
+        },
+        "prizeModal": {
+          "id": "prizeModal",
+          "step": 6,
+          "conditions": [
+            {
+              "field": "isSafeToBook",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "transitions": {
+            "continue": {
+              "nextStep": "myBookingsPage"
+            },
+            "fallback": {
+              "nextStep": "myBookingsPage"
+            }
+          }
+        }
+      }
     }
   },
   "artefacts": {
@@ -5548,7 +6200,9 @@
       "description": "Загадочный золотой жук — приз из отеля Usher",
       "descriptionEn": "A mysterious gold bug — prize from Usher hotel",
       "image": "/images/artefacts/Gold-Bug.jpeg",
-      "hotelId": "9"
+      "hotelId": "9",
+      "caption": "Одного жучка ты нашёл. В определённый момент, чтобы выжить, придётся найти всех. Их будет пять: на парковке, на рулетке, в номере с видом на лес, за шторкой у зеркала и у бутылки ROYAL. Отель на границе — сам узнаешь.",
+      "captionEn": "You have found one bug. At some point, to survive, you will have to find them all. There will be five: in the parking lot, on the roulette wheel, in the room with the forest view, behind the curtain by the mirror, and next to the ROYAL bottle. The hotel on the line — you will know it when you see it."
     },
     "mechanical-heart": {
       "id": "mechanical-heart",
@@ -5659,7 +6313,7 @@
       "hotelId": "11",
       "caption": "За дверью, которую откроет этот ключ, можно спрятаться от мамы.",
       "captionEn": "Behind the door this key opens, you can hide from Mother."
-   },
+    },
     "suitcase-money": {
       "id": "suitcase-money",
       "name": "Чемодан с деньгами",
@@ -5670,6 +6324,61 @@
       "hotelId": "11",
       "caption": "Чемодан с деньгами хозяин припрятал в числе других оставшихся после постояльцев вещей",
       "captionEn": "The owner hid the suitcase with money among other items left by the guests"
+    },
+    "key-no5": {
+      "id": "key-no5",
+      "name": "Ключ №5",
+      "nameEn": "Key No. 5",
+      "description": "Латунный ключ с номером «5». Тяжелее, чем выглядит. От двери, которой нет в реестре.",
+      "descriptionEn": "A brass key stamped «5». Heavier than it looks. It opens a door that is not in the registry.",
+      "image": "/images/Dolphin/5.png",
+      "hotelId": "5",
+      "caption": "Ключ №5. Выдаётся на стойке Дельфина тем, кто знает, куда не смотреть.",
+      "captionEn": "Key No. 5. Handed out at the Dolphin's front desk to those who know where not to look."
+    },
+    "radio-bug": {
+      "id": "radio-bug",
+      "name": "Радиожучок",
+      "nameEn": "The Radio Bug",
+      "description": "Радиожучок из номера с зеркалом. Проволочка уходит в стену — за зеркало, а за зеркалом — коридор. Кто-то очень хотел слушать. Вы — первый, кто слушает в ответ.",
+      "descriptionEn": "A radio bug from the mirror room. Its wire runs into the wall — behind the mirror, and behind the mirror there is a corridor. Somebody badly wanted to listen. You are the first to listen back.",
+      "image": "/images/artefacts/StateLine-radio-bug.jpg",
+      "hotelId": "12",
+      "caption": "Жучок. Живёт в отеле на границе, где «нет жучков. Совсем. Ни одного».",
+      "captionEn": "A bug. It lives at the hotel where there are «no bugs. None at all.»"
+    },
+    "spark-wires": {
+      "id": "spark-wires",
+      "name": "Свечные провода",
+      "nameEn": "Spark Plug Wires",
+      "description": "Высоковольтные провода от красного Доджа. Кто-то снял их, чтобы вы остались. Пять жуков работали на вас.",
+      "descriptionEn": "High-voltage wires from the red Dodge. Someone removed them so that you would stay. Five bugs worked for you.",
+      "image": "/images/stateline/wires.jpg",
+      "hotelId": "12",
+      "caption": "Искра возвращается на место. Без искры не уедешь — с ней уезжают.",
+      "captionEn": "The spark goes back where it belongs. No spark, no getaway — with it, you leave."
+    },
+    "film-reel": {
+      "id": "film-reel",
+      "name": "Кинолента",
+      "nameEn": "The Film Reel",
+      "description": "Бобина 16 мм с записью, которую нельзя показывать. Проектора в отеле нет. Может, оно и к лучшему.",
+      "descriptionEn": "A 16mm reel with footage that must not be shown. There is no projector at the hotel. Probably just as well.",
+      "image": "/images/artefacts/StateLine-film-reel.jpg",
+      "hotelId": "12",
+      "caption": "Приз за ночёвку на границе. Плёнка запечатана и подписана: «не крутить».",
+      "captionEn": "A prize for a night on the line. The film is sealed and labeled: «do not roll»."
+    },
+    "room5-money": {
+      "id": "room5-money",
+      "name": "Деньги из номера №5",
+      "nameEn": "The Room No. 5 Money",
+      "description": "Мешок наличных из тайника номера №5. Отдельно от бобины не существует: кто нашёл коридор — нашёл и деньги. Пахнет порохом и очень глубоким озером.",
+      "descriptionEn": "A bag of cash from the hiding spot in room No. 5. It does not exist without the reel: whoever found the corridor found the money. Smells of gunpowder and a very deep lake.",
+      "image": "/images/stateline/stash-money-bag.jpg",
+      "hotelId": "12",
+      "caption": "Ключ №5 открыл не дверь. Открыл тайник.",
+      "captionEn": "Key No. 5 did not open a door. It opened the stash."
     }
   }
 }
