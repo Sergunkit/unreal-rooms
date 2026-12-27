@@ -51,6 +51,7 @@ import { ConfirmationDialog } from '../components/modals/ConfirmationDialog';
 import { RoomDetailModal } from '../components/modals/RoomDetailModal';
 import { getRouteForStep } from '../utils/getRouteForStep';
 import { shouldResetHotelProgress } from '../utils/shouldResetHotelProgress';
+import { evaluateConditions } from '../utils/evaluateConditions';
 
 export function HotelDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -64,6 +65,7 @@ export function HotelDetailPage() {
 
   const {
     playerStatus,
+    placedLostAndFoundItems,
     hasInInventory,
     addToInventory,
     addToLostAndFound,
@@ -180,6 +182,8 @@ export function HotelDetailPage() {
   // Артефакт, взятый прямо с доски капчи (item.artifact) — капча при этом остаётся открытой
   const [captchaArtifactId, setCaptchaArtifactId] = useState<string | null>(null);
   const [isPrizeAlreadyCollected, setIsPrizeAlreadyCollected] = useState(false);
+  // Второй приз за good-end (prizeExtra): модалка показывается сразу после призовой
+  const [pendingPrizeExtraId, setPendingPrizeExtraId] = useState<string | null>(null);
 
   // States for CaptchaModal, moved from BookingFormPage
   const [captchaSelected, setCaptchaSelected] = useState<string[]>([]);
@@ -288,6 +292,25 @@ export function HotelDetailPage() {
 
           setFoundArtifactId(hotel.prize);
           setShowArtifactModal(true);
+
+          // Второй приз по условиям (например, деньги из номера №5 при ключе №5):
+          // выдаём в инвентарь сразу, модалку покажем после закрытия призовой.
+          const extra = hotel.prizeExtra;
+          if (
+            extra?.artefact &&
+            artefacts[extra.artefact] &&
+            !hasInInventory(extra.artefact) &&
+            evaluateConditions(
+              extra.conditions,
+              playerStatus.inventory,
+              playerStatus.currentHotelProgress,
+              placedLostAndFoundItems
+            )
+          ) {
+            addToInventory(extra.artefact);
+            window.dispatchEvent(new Event('prizeCollected'));
+            setPendingPrizeExtraId(extra.artefact);
+          }
         } else {
           nextChainStep();
         }
@@ -298,6 +321,9 @@ export function HotelDetailPage() {
   }, [
     activeStep,
     hotel,
+    playerStatus.inventory,
+    playerStatus.currentHotelProgress,
+    placedLostAndFoundItems,
     playerStatus.currentHotelProgress?.bookingResult,
     hasInInventory,
     addToInventory,
@@ -514,6 +540,9 @@ export function HotelDetailPage() {
                     const captchaAction = galleryActions.find(
                       (a) => a.galleryData?.type === 'capcha-get'
                     );
+                    const bugAction = galleryActions.find(
+                      (a) => a.galleryData?.type === 'bug-find'
+                    );
 
                     const isHeadImageToggled =
                       toggleAction && (flowState.galleryStates[index] ?? false);
@@ -564,6 +593,56 @@ export function HotelDetailPage() {
                         }
                       }
 
+                      // Handle bug-find type: счёт жуков без UI-счётчика
+                      if (triggeredAction.galleryData?.type === 'bug-find') {
+                        const bugActions = (chain?.steps.hotelPage?.actions ?? []).filter(
+                          (a) => a.type === 'galleryClick' && a.galleryData?.type === 'bug-find'
+                        );
+                        const bugIds = bugActions.map((a) => a.id);
+                        const foundCount = bugIds.filter(
+                          (bugActionId) => triggeredActions?.[bugActionId]
+                        ).length;
+                        const remaining = Math.max(0, bugActions.length - foundCount);
+                        const gd = triggeredAction.galleryData;
+                        const complete = remaining === 0;
+                        const rawText =
+                          language === 'ru'
+                            ? complete
+                              ? (gd.completionMessage ?? gd.message ?? '')
+                              : (gd.message ?? '')
+                            : complete
+                              ? (gd.completionMessageEn ?? gd.messageEn ?? '')
+                              : (gd.messageEn ?? '');
+                        setShowGalleryMessage({
+                          show: true,
+                          text: rawText.replace('{remaining}', String(remaining)),
+                        });
+                        setTimeout(() => setShowGalleryMessage({ show: false, text: '' }), 3000);
+
+                        // Последний жук: выдаём артефакт-награду (свечные провода)
+                        if (complete && gd.completionArtefact) {
+                          if (!hasInInventory(gd.completionArtefact)) {
+                            addToInventory(gd.completionArtefact);
+                            window.dispatchEvent(new Event('artefactCollected'));
+                          }
+                        }
+
+                        // Материальный жук (радиожучок): артефакт + модалка
+                        if (gd.artefact) {
+                          const artefactData = artefacts[gd.artefact];
+                          if (artefactData) {
+                            const isLostAndFound = hotel.lostandfaund?.includes(artefactData.id);
+                            if (isLostAndFound) {
+                              setLostFoundArtifactId(artefactData.id);
+                            } else {
+                              setFoundArtifactId(artefactData.id);
+                              setIsPrizeAlreadyCollected(hasInInventory(artefactData.id));
+                            }
+                            setShowArtifactModal(true);
+                          }
+                        }
+                      }
+
                       // Handle capcha-get type
                       if (triggeredAction.galleryData?.type === 'capcha-get') {
                         setShowGalleryMessage({
@@ -577,7 +656,8 @@ export function HotelDetailPage() {
                       }
                     };
 
-                    const hasInteractiveActions = hintAction || artifactAction || captchaAction;
+                    const hasInteractiveActions =
+                      hintAction || artifactAction || captchaAction || bugAction;
 
                     return (
                       <div key={index} className="flex-[0_0_100%] min-w-0">
@@ -588,7 +668,12 @@ export function HotelDetailPage() {
                             }
                             alt={`${hotel.name} ${index + 1}`}
                             className="w-full h-[300px] md:h-[400px] lg:h-[500px] xl:h-[750px] object-cover cursor-pointer"
-                            onClick={() => handleGalleryClick(index)}
+                            onClick={(e) => {
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              const x = ((e.clientX - rect.left) / rect.width) * 100;
+                              const y = ((e.clientY - rect.top) / rect.height) * 100;
+                              handleGalleryClick(index, { x, y });
+                            }}
                           />
                         ) : hasInteractiveActions ? (
                           <div className="relative" onClick={handleGalleryImageClick}>
@@ -1075,6 +1160,14 @@ export function HotelDetailPage() {
           <ArtifactModal
             isOpen={showArtifactModal}
             onClose={() => {
+              // Второй приз (prizeExtra): показываем следом, затем уходим из флоу
+              if (pendingPrizeExtraId) {
+                const nextId = pendingPrizeExtraId;
+                setPendingPrizeExtraId(null);
+                setFoundArtifactId(nextId);
+                setIsPrizeAlreadyCollected(hasInInventory(nextId));
+                return;
+              }
               setShowArtifactModal(false);
               // After closing the prize modal, move to the next step
               nextChainStep();
@@ -1095,6 +1188,13 @@ export function HotelDetailPage() {
                     image: artefact.image,
                   });
                 }
+              }
+              if (pendingPrizeExtraId) {
+                const nextId = pendingPrizeExtraId;
+                setPendingPrizeExtraId(null);
+                setFoundArtifactId(nextId);
+                setIsPrizeAlreadyCollected(hasInInventory(nextId));
+                return;
               }
               setShowArtifactModal(false);
               // onNextStep is called in onClose to ensure the flow continues

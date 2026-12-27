@@ -24,16 +24,19 @@
           "id": "bug-radio",
           "type": "galleryClick",
           "trigger": {
-            "imageIndex": 10,
+            "imageIndex": 9,
             "coords": { "x1": 52, "y1": 54, "x2": 60, "y2": 62 }
           },
           "nextStep": "hotelPage",
           "galleryData": {
             "type": "bug-find",
             "bugId": "radio",
-            "artifact": "radio-bug",
+            "artefact": "radio-bug",
             "closeToggle": true,
-            "message": "Радиожучок. Проволочка уходит в стену — за зеркало. *Избавься от лишних глаз и ушей.* Штора возвращается на место."
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
+            "message": "Радиожучок. Проволочка уходит в стену — за зеркало. *Избавься от лишних глаз и ушей.* Штора возвращается на место. *Жучок найден. Осталось: {remaining}.*"
           }
         },
         {
@@ -47,6 +50,9 @@
           "galleryData": {
             "type": "bug-find",
             "bugId": "vw",
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
             "message": "Жук. Фольксваген. Припарковался раньше вас, уедет раньше всех — они всегда уезжают первыми. *Жучок найден. Осталось: {remaining}.*"
           }
         },
@@ -61,6 +67,9 @@
           "galleryData": {
             "type": "bug-find",
             "bugId": "scarab",
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
             "message": "Золотой скарабей вместо ромбика-отсечки. Он не мешает шарику — шарик сам останавливается в пятой. *Жучок найден. Осталось: {remaining}.*"
           }
         },
@@ -75,6 +84,9 @@
           "galleryData": {
             "type": "bug-find",
             "bugId": "beatles",
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
             "message": "Четверо на переходе. Идут в одну сторону и никуда не торопятся. Слушают всё, что происходит в номере. *Жучок найден. Осталось: {remaining}.*"
           }
         },
@@ -89,6 +101,9 @@
           "galleryData": {
             "type": "bug-find",
             "bugId": "live",
+            "completionArtefact": "spark-wires",
+            "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
+            "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
             "message": "Жук. Живой. Сидит у бутылки ROYAL и слушает, как дышит бар. *Жучок найден. Осталось: {remaining}.*"
           }
         },

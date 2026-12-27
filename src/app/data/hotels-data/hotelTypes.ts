@@ -100,13 +100,18 @@ export interface ActionTrigger {
  * Данные для galleryClick action
  */
 export interface GalleryActionData {
-  type: 'toggle' | 'hint' | 'figurines' | 'artifact-find' | 'capcha-get';
+  type: 'toggle' | 'hint' | 'figurines' | 'artifact-find' | 'capcha-get' | 'bug-find';
   alternateImage?: string;
   coords?: { x1: number; y1: number; x2: number; y2: number };
   triggerCoords?: { x1: number; y1: number; x2: number; y2: number };
   message?: string;
   messageEn?: string;
   artefact?: string; // id артефакта
+  bugId?: string; // id жука (bug-find): входит в счёт «найдено всех»
+  closeToggle?: boolean; // bug-find: вернуть галерею-тоггл в закрытое состояние (штора)
+  completionArtefact?: string; // bug-find: артефакт за сбор всех жуков
+  completionMessage?: string; // bug-find: текст вместо message, когда жуки кончились
+  completionMessageEn?: string;
   resetOnReentry?: boolean;
 }
 
@@ -427,6 +432,11 @@ export interface Hotel {
   roomTypes?: RoomType[];
   mealTypes?: MealType[];
   prize?: string;
+  // Второй приз за good-end (например, деньги из номера №5 при ключе №5 в инвентаре)
+  prizeExtra?: {
+    artefact: string;
+    conditions?: Condition[];
+  };
   chatMassages?: string[];
   chatMassegesEn?: string[];
   noise?: string;
