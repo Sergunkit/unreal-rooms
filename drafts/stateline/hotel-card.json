@@ -1,0 +1,276 @@
+{
+  "id": 12,
+  "name": "The State Line Lodge",
+  "nameEn": "The State Line Lodge",
+  "stars": 3,
+  "rating": 3.8,
+  "price": 45,
+  "slogan": "Тепло Невады, прохлада Калифорнии. Выберите свою сторону... или оставайтесь на грани. P.S. Мы умеем хранить ваши секреты",
+  "sloganEn": "The warmth of Nevada, the cool of California. Pick your side... or stay on the line. P.S. We know how to keep your secrets",
+  "description": "Отель на самой границе штатов, где величие 60-х сегодня встречается с тишиной и ненавязчивым сервисом. Каждый номер и каждый коридор имеет свою историю — некоторые из них до сих пор идут. Идеальное место для тех, кто ищет уединения, чтобы сделать паузу перед выбором. Калифорнийская половина закрыта: у управляющего отняли лицензию, а вместе с ней — свет и телефоны. Невадская половина работает. Формально.",
+  "descriptionEn": "A hotel right on the state line, where the grandeur of the sixties meets silence and discreet service. Every room and every corridor has its own story — some of them are still going. Perfect for those seeking solitude to pause before a choice. The California half is closed: the manager lost his license, and with it the lights and the phones. The Nevada half is open. Formally.",
+  "location": "Граница Калифорнии и Невады, старое шоссе у очень глубокого озера. Столица между двумя штатами: в лобби проходит линия — слева джунгли, справа пустыня. Половина вывески горит.",
+  "locationEn": "The California–Nevada border, an old highway by a very deep lake. A capital between two states: the line runs right through the lobby — jungle on one side, desert on the other. Half of the sign is lit.",
+  "commonFeedback": "Тихий отель на границе. Идеально, чтобы залечь на дно, сосредоточиться или исчезнуть. Персонал не задаёт вопросов. Персонал задаёт их молча.",
+  "commonFeedbackEn": "A quiet hotel on the line. Perfect for lying low, concentrating, or disappearing. The staff never ask questions. They ask them silently.",
+  "image": "/images/stateline/facade-day-vw.jpg",
+  "images": [
+    "/images/stateline/facade-day-vw.jpg",
+    "/images/stateline/facade-night-dodge.jpg",
+    "/images/stateline/corridor-border.jpg",
+    "/images/stateline/lobby-jukebox.jpg",
+    "/images/stateline/bar-royal.jpg",
+    "/images/stateline/roulette-scarab.jpg",
+    "/images/stateline/room-borderline-poster.jpg",
+    "/images/stateline/room-surveillance.jpg",
+    "/images/stateline/hidden-suite.jpg",
+    "/images/stateline/mirror-closed.jpg",
+    "/images/stateline/mirror-open.jpg"
+  ],
+  "amenities": {
+    "dining": [
+      "Кафе-Бар «ROYAL» — открывается по настроению управляющего, то есть всегда",
+      "Сэндвич-автомат на парковке: принимает четвертаки, выдаёт сэндвичи с 1969 года"
+    ],
+    "diningEn": [
+      "ROYAL Café & Bar — opens whenever the manager feels like it, which is always",
+      "Sandwich vending machine in the parking lot: takes quarters, has been dispensing sandwiches since 1969"
+    ],
+    "pools": [
+      "Очень глубокое озеро в двух шагах от отеля. Купание разрешено. Глубина не измерялась — измерительный прибор не вернулся"
+    ],
+    "poolsEn": [
+      "A very deep lake two steps from the hotel. Swimming is allowed. The depth has never been measured — the measuring device did not come back"
+    ],
+    "transport": [
+      "Просторная парковка",
+      "Телефонная будка на парковке — межгород работает только с невадской половины",
+      "Заброшенная заправка рядом: колонки мертвы, но шланг держит давление"
+    ],
+    "transportEn": [
+      "A spacious parking lot",
+      "A phone booth in the parking lot — long distance only works from the Nevada half",
+      "An abandoned gas station nearby: the pumps are dead, but the hose still holds pressure"
+    ],
+    "sports": [
+      "Люстры-качели — по запросу. Раскачка регулируется, возврат люстры в исходное положение не гарантируется",
+      "Игровая рулетка. Крупье временно отсутствует (с 1969 года). *Шарик останавливается там, где положено*"
+    ],
+    "sportsEn": [
+      "Swing chandeliers — on request. The swing is adjustable, returning the chandelier to its original position is not guaranteed",
+      "Game roulette. The croupier is temporarily absent (since 1969). *The ball stops exactly where it is supposed to*"
+    ],
+    "additional": [
+      "*Jukebox* в лобби — играет до 22:00, потом выключает сам себя",
+      "Зеркала во всех номерах. *За зеркалами не бывает сквозняков*",
+      "Телефонная будка на парковке",
+      "Бутылка ROYAL за стойкой. Не продаётся, не убирается, не забывается"
+    ],
+    "additionalEn": [
+      "*Jukebox* in the lobby — plays until 10 PM, then switches itself off",
+      "Mirrors in every room. *There are no drafts behind mirrors*",
+      "A phone booth in the parking lot",
+      "A bottle of ROYAL behind the counter. Not for sale, never removed, never forgotten"
+    ],
+    "restrictions": [
+      "Курение разрешено везде (*дым помогает видеть лазерные лучи*)",
+      "Питомцы запрещены (слишком чувствительны к ультразвуку)",
+      "Не задёргивайте шторы у зеркал. Зеркала должны дышать",
+      "Не наступайте на полосу в лобби. Это не суеверие, это регламент",
+      "Заезд в любое время; выезд может быть ограничен при несоблюдении условий проживания",
+      "Постельное бельё меняется только вместе с постояльцем"
+    ],
+    "restrictionsEn": [
+      "Smoking is allowed everywhere (*smoke helps you see the laser beams*)",
+      "Pets are not allowed (they are too sensitive to ultrasound)",
+      "Do not draw the curtains over the mirrors. Mirrors need to breathe",
+      "Do not step on the line in the lobby. It is not superstition, it is regulations",
+      "Check-in at any time; check-out may be restricted if the house rules are not observed",
+      "Bed linen is changed only together with the guest"
+    ],
+    "heart_tool_tip": "Выберите свою сторону. Наше сердце ровно на границе.",
+    "heart_tool_tipEn": "Pick your side. Our heart is exactly on the line.",
+    "additionalServices": [
+      {
+        "id": "swing-chandelier",
+        "name": "Люстра-качели: раскачка",
+        "nameEn": "Swing chandelier: swinging",
+        "price": 0
+      },
+      {
+        "id": "roulette-party",
+        "name": "Партия в рулетку с управляющим",
+        "nameEn": "A game of roulette with the manager",
+        "price": 0
+      },
+      {
+        "id": "secret-keeping",
+        "name": "Хранение вашего секрета в сейфе отеля",
+        "nameEn": "Keeping your secret in the hotel safe",
+        "price": 0
+      },
+      {
+        "id": "room-cleanup",
+        "name": "Уборка номера (на усмотрение персонала)",
+        "nameEn": "Room cleaning (at the staff's discretion)",
+        "price": 0
+      }
+    ]
+  },
+  "mealTypes": [
+    {
+      "value": "vending-sandwich",
+      "label": "Сэндвич из автомата",
+      "labelEn": "Sandwich from the vending machine",
+      "price": 1
+    },
+    {
+      "value": "miles-breakfast",
+      "label": "Завтрак от Майлза",
+      "labelEn": "Miles' breakfast",
+      "price": 2
+    },
+    {
+      "value": "royal-tasting",
+      "label": "Дегустация ROYAL",
+      "labelEn": "ROYAL tasting",
+      "price": 19.69
+    }
+  ],
+  "rooms": [
+    {
+      "id": 1,
+      "roomNumber": "2",
+      "name": "Standard Borderline",
+      "nameEn": "Standard Borderline",
+      "value": "border-standard",
+      "price": 55,
+      "size": 28,
+      "capacity": 2,
+      "beds": "Одна двуспальная кровать",
+      "bedsEn": "One double bed",
+      "amenities": [
+        "Телефон",
+        "Зеркало со шторкой",
+        "Радио",
+        "Вид на парковку и заправку"
+      ],
+      "amenitiesEn": [
+        "Telephone",
+        "Mirror with a curtain",
+        "Radio",
+        "View of the parking lot and the gas station"
+      ],
+      "image": "/images/stateline/room-borderline-poster.jpg"
+    },
+    {
+      "id": 2,
+      "roomNumber": "4",
+      "name": "Deluxe Surveillance",
+      "nameEn": "Deluxe Surveillance",
+      "value": "surveillance-deluxe",
+      "price": 85,
+      "size": 30,
+      "capacity": 2,
+      "beds": "Одна двуспальная кровать",
+      "bedsEn": "One double bed",
+      "amenities": [
+        "Зеркало в полный рост",
+        "Шторы с плотной подкладкой",
+        "Сервис, который видит вас насквозь"
+      ],
+      "amenitiesEn": [
+        "Full-length mirror",
+        "Curtains with thick lining",
+        "Service that sees right through you"
+      ],
+      "image": "/images/stateline/room-surveillance.jpg"
+    },
+    {
+      "id": 3,
+      "roomNumber": "5",
+      "name": "Hidden Suite",
+      "nameEn": "Hidden Suite",
+      "value": "hidden-suite",
+      "price": 19.69,
+      "size": 45,
+      "capacity": 2,
+      "beds": "Одна двуспальная кровать за шторой",
+      "bedsEn": "One double bed behind a curtain",
+      "amenities": [
+        "Письменный стол",
+        "Пепельница",
+        "Крючок №5 на стене — без ключа",
+        "Цена не менялась с открытия"
+      ],
+      "amenitiesEn": [
+        "Writing desk",
+        "An ashtray",
+        "Hook No. 5 on the wall — no key",
+        "The price has not changed since the opening"
+      ],
+      "image": "/images/stateline/hidden-suite.jpg"
+    }
+  ],
+  "lostandfaund": [],
+  "chatMassages": [
+    "Добро пожаловать в State Line. Какую половину отеля будете считать своей?",
+    "Думаешь, тебе повезёт?",
+    "Калифорнийская линия отключена. Невадская работает. Голос идёт с опозданием — как эхо, только раньше.",
+    "Не наступайте на полосу в лобби. Это не суеверие. Это регламент.",
+    "Ваш Додж? Красивая машина. Я бы не оставлял её без присмотра. Уже не оставляю.",
+    "В наших номерах нет жучков. Совсем. Ни одного. Зачем вы спрашиваете?",
+    "Просьба не курить в коридоре. Дым оседает на зеркалах, а зеркала у нас чувствительные."
+  ],
+  "chatMessagesEn": [
+    "Welcome to the State Line. Which half of the hotel will you consider yours?",
+    "Do you think you'll get lucky?",
+    "The California line is disconnected. The Nevada line works. The voice arrives with a delay — like an echo, only earlier.",
+    "Do not step on the line in the lobby. It is not superstition. It is regulations.",
+    "Your Dodge? A nice car. I would not leave it unattended. I no longer do.",
+    "There are no bugs in our rooms. None at all. Why are you asking?",
+    "Please do not smoke in the corridor. Smoke settles on the mirrors, and our mirrors are sensitive."
+  ],
+  "feedBacks": [
+    {
+      "id": 1,
+      "author": "Д. Ф.",
+      "text": "Отель — дыра, но сервис отличный. Парень на ресепшене помог мне перетащить тяжёлый ковёр в багажник. 5 звёзд.",
+      "textEn": "The hotel is a dump, but the service is excellent. The guy at the front desk helped me carry a heavy carpet to the trunk. 5 stars."
+    },
+    {
+      "id": 2,
+      "author": "Дарлин С., певица",
+      "text": "Рояль в лобби настроен. Единственное, что здесь настроено. Управляющий знает наизусть все пластинки. И все разговоры тоже.",
+      "textEn": "The piano in the lobby is in tune. The only thing here that is. The manager knows every record by heart. And every conversation too."
+    },
+    {
+      "id": 3,
+      "author": "М. М.",
+      "text": "По дороге сюда ночевал в мотеле с чучелами сов. Тоже трасса, тоже тихо. Но здесь зеркала чуть общительнее.",
+      "textEn": "On my way here I stayed at a motel with stuffed owls. Also a highway, also quiet. But here the mirrors are a bit more talkative."
+    },
+    {
+      "id": 4,
+      "author": "гость без имени",
+      "text": "Пятый номер не открыли. Портье сказал: «ключ не тот». У меня был универсальный.",
+      "textEn": "They would not open room five. The clerk said: \"wrong key\". Mine was a master key."
+    }
+  ],
+  "noise": "Под дождём гудит неон. В стенах тихо жужжит — то ли проводка, то ли кто-то слушает. Иногда жужжание совпадает с вашим пульсом.",
+  "prize": "film-reel",
+  "promoCodes": [],
+  "endBookingMassege": "Ночью гром гремел, свет мигал, а под окном наконец зашумел мотор. Красный Додж вырулил на трассу, не задев ни полосы в лобби, ни чужих секретов. В зеркале заднего вида — Майлз машет рукой. Пока вы не скрылись за лесом, никто не знал, что вы вообще здесь были.",
+  "endBookingMassegeEn": "Thunder rolled all night, the lights flickered, and finally an engine came alive under your window. The red Dodge pulled onto the highway without touching the line in the lobby or anyone's secrets. In the rearview mirror — Miles waves his hand. Until you disappeared behind the forest, nobody knew you had ever been here.",
+  "endWrongBookingMassege": "Ночью кто-то ходил по коридору. Свет мигал, будка молчала, а утром ковёр в вашем номере выглядел свежее, чем вечером. Выезда не было. Вас тоже.",
+  "endWrongBookingMassegeEn": "Someone walked the corridor at night. The lights flickered, the phone booth said nothing, and in the morning the carpet in your room looked fresher than it had in the evening. There was no check-out. Neither were you.",
+  "bookingStates": {
+    "default": {
+      "roomNumber": "2",
+      "roomType": "border-standard",
+      "lockedFields": [],
+      "guests": 2,
+      "rooms": 1
+    }
+  }
+}
