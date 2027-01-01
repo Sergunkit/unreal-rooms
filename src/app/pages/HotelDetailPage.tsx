@@ -1,5 +1,5 @@
 /* eslint-disable prettier/prettier */
-import React, { useState, useCallback, useMemo, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useCallback, useMemo, useEffect, useLayoutEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import {
   Star,
@@ -184,6 +184,10 @@ export function HotelDetailPage() {
   const [isPrizeAlreadyCollected, setIsPrizeAlreadyCollected] = useState(false);
   // Второй приз за good-end (prizeExtra): модалка показывается сразу после призовой
   const [pendingPrizeExtraId, setPendingPrizeExtraId] = useState<string | null>(null);
+  // Выдача приза — один раз на посещение: эффект зависит от инвентаря и после
+  // addToInventory перезапускается; без guards он перевыгрывает приз и
+  // переводит модалку в «Артефакт уже получен» на первом же показе
+  const prizeAwardedRef = useRef('');
 
   // States for CaptchaModal, moved from BookingFormPage
   const [captchaSelected, setCaptchaSelected] = useState<string[]>([]);
@@ -280,6 +284,10 @@ export function HotelDetailPage() {
       const isSafeBooking = playerStatus.currentHotelProgress?.bookingResult === 'safe';
 
       if (isSafeBooking && hotel?.prize) {
+        const awardKey = `${hotel.id}:${playerStatus.currentHotelProgress?.startedAt ?? ''}`;
+        if (prizeAwardedRef.current === awardKey) return;
+        prizeAwardedRef.current = awardKey;
+
         const prizeArtefact = artefacts[hotel.prize];
         if (prizeArtefact) {
           const alreadyCollected = hasInInventory(prizeArtefact.id);
@@ -551,15 +559,9 @@ export function HotelDetailPage() {
                     const isArtifactToggled =
                       artifactAction && (flowState.galleryStates[index] ?? false);
 
-                    const handleGalleryImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
-                      e.stopPropagation();
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const x = ((e.clientX - rect.left) / rect.width) * 100;
-                      const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-                      const triggeredAction = handleGalleryClick(index, { x, y });
-                      if (!triggeredAction) return;
-
+                    const processGalleryAction = (
+                      triggeredAction: NonNullable<ReturnType<typeof handleGalleryClick>>,
+                    ) => {
                       // Handle hint type
                       if (triggeredAction.galleryData?.type === 'hint') {
                         setShowGalleryMessage({
@@ -602,7 +604,13 @@ export function HotelDetailPage() {
                         const foundCount = bugIds.filter(
                           (bugActionId) => triggeredActions?.[bugActionId]
                         ).length;
-                        const remaining = Math.max(0, bugActions.length - foundCount);
+                        // Этот клик ещё не учтён в triggeredActions (стейт обновится асинхронно):
+                        // новый жук вычитает себя сам, повторный клик по найденному — нет
+                        const isNewFind = !triggeredActions?.[triggeredAction.id];
+                        const remaining = Math.max(
+                          0,
+                          bugActions.length - foundCount - (isNewFind ? 1 : 0)
+                        );
                         const gd = triggeredAction.galleryData;
                         const complete = remaining === 0;
                         const rawText =
@@ -656,6 +664,17 @@ export function HotelDetailPage() {
                       }
                     };
 
+                    const handleGalleryImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+                      e.stopPropagation();
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const x = ((e.clientX - rect.left) / rect.width) * 100;
+                      const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+                      const triggeredAction = handleGalleryClick(index, { x, y });
+                      if (!triggeredAction) return;
+                      processGalleryAction(triggeredAction);
+                    };
+
                     const hasInteractiveActions =
                       hintAction || artifactAction || captchaAction || bugAction;
 
@@ -672,7 +691,8 @@ export function HotelDetailPage() {
                               const rect = e.currentTarget.getBoundingClientRect();
                               const x = ((e.clientX - rect.left) / rect.width) * 100;
                               const y = ((e.clientY - rect.top) / rect.height) * 100;
-                              handleGalleryClick(index, { x, y });
+                              const triggeredAction = handleGalleryClick(index, { x, y });
+                              if (triggeredAction) processGalleryAction(triggeredAction);
                             }}
                           />
                         ) : hasInteractiveActions ? (
@@ -1165,7 +1185,8 @@ export function HotelDetailPage() {
                 const nextId = pendingPrizeExtraId;
                 setPendingPrizeExtraId(null);
                 setFoundArtifactId(nextId);
-                setIsPrizeAlreadyCollected(hasInInventory(nextId));
+                // артефакт выдан только что — модалка должна показывать «найден», не «уже получен»
+                setIsPrizeAlreadyCollected(false);
                 return;
               }
               setShowArtifactModal(false);
@@ -1193,7 +1214,7 @@ export function HotelDetailPage() {
                 const nextId = pendingPrizeExtraId;
                 setPendingPrizeExtraId(null);
                 setFoundArtifactId(nextId);
-                setIsPrizeAlreadyCollected(hasInInventory(nextId));
+                setIsPrizeAlreadyCollected(false);
                 return;
               }
               setShowArtifactModal(false);

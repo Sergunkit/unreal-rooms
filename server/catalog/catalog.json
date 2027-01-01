@@ -5780,25 +5780,6 @@
           "step": 1,
           "actions": [
             {
-              "id": "mirror-toggle",
-              "type": "galleryClick",
-              "trigger": {
-                "imageIndex": 9,
-                "coords": {
-                  "x1": 20,
-                  "y1": 30,
-                  "x2": 70,
-                  "y2": 75
-                }
-              },
-              "nextStep": "hotelPage",
-              "galleryData": {
-                "type": "toggle",
-                "alternateImage": "/images/stateline/mirror-open.jpg",
-                "message": "Штора отъезжает в сторону. За ней — зеркало в полный рост. В отражении комната, которой здесь нет. Повторный клик — штора возвращается на место: «так спокойнее»."
-              }
-            },
-            {
               "id": "bug-radio",
               "type": "galleryClick",
               "trigger": {
@@ -5820,6 +5801,25 @@
                 "completionMessage": "Искра найдена: свечные провода теперь у тебя. *Без искры не уедешь.* Додж ждёт.",
                 "completionMessageEn": "The spark is found: the spark plug wires are yours now. *No spark, no getaway.* The Dodge is waiting.",
                 "message": "Радиожучок. Проволочка уходит в стену — за зеркало. *Избавься от лишних глаз и ушей.* Штора возвращается на место. *Жучок найден. Осталось: {remaining}.*"
+              }
+            },
+            {
+              "id": "mirror-toggle",
+              "type": "galleryClick",
+              "trigger": {
+                "imageIndex": 9,
+                "coords": {
+                  "x1": 20,
+                  "y1": 30,
+                  "x2": 70,
+                  "y2": 75
+                }
+              },
+              "nextStep": "hotelPage",
+              "galleryData": {
+                "type": "toggle",
+                "alternateImage": "/images/stateline/mirror-open.jpg",
+                "message": "Штора отъезжает в сторону. За ней — зеркало в полный рост. В отражении комната, которой здесь нет. Повторный клик — штора возвращается на место: «так спокойнее»."
               }
             },
             {
