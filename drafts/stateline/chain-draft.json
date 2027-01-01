@@ -12,10 +12,10 @@
           "trigger": {
             "imageIndex": 9,
             "coords": {
-              "x1": 52,
-              "y1": 54,
-              "x2": 60,
-              "y2": 62
+              "x1": 88,
+              "y1": 90,
+              "x2": 98,
+              "y2": 99
             }
           },
           "nextStep": "hotelPage",

@@ -78,7 +78,7 @@ Data-патчи: подпись `gold-bug` в Ашере (`usher-goldbug-patch.j
 | scarab | roulette-scarab (5) | x 44–48, y 48–62 |
 | beatles | room-borderline-poster (6) | x 58–74, y 36–52 |
 | live | bar-royal (4) | x 42–52, y 64–74 |
-| radio | mirror-open (10) | x 52–60, y 54–62 |
+| radio | mirror-open (10) | x 88–98, y 90–99 (белый силуэт жука в правом нижнем углу, на месте джемини-звезды) |
 
 Координаты оценены по визуальному анализу, при смоке — уточнить.
 
